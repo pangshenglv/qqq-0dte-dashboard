@@ -728,6 +728,116 @@
     }
    ],
    "enabled_count": 0
+  },
+  {
+   "file": "daily_20261130_1453_90f345f7fc_pm",
+   "kind": "pm",
+   "label": "盘中刷新 14:53 ET",
+   "sort_key": "14:53",
+   "generated_at": "14:53 ET",
+   "data_source": "tws_local",
+   "refresh_status": "placeholder",
+   "placeholder_hint": true,
+   "note": "==============================================================================\nQQQ 0DTE 方案 — 美东交易日 2026-11-30（周一）· 盘中刷新档 13:53 ET（第 5/7 档）\n\n【本档结论 · 一句话】今日收工：三通道本轮（13:53 ET）逐条重跑仍全 errno 61，零行情 ⇒ A–D 全 enabled: false。\n\n【本档相对 12:53 档的新增事实（本轮实跑，不是照抄上一档）】\n· 三通道**逐条重跑**（13:53:23 / 13:53:26 / 13:53:29 ET），非沿用上一档结论；\n· **排除项 1：IBC 配置不是元凶** —— 11/27 23:13 的 config.ini.bak 与现役 config.ini **diff 为空、逐字节一致**\n（两者均 2228 bytes，现役 mtime 仍为 10/09 17:51）⇒ 停机前那次\"配置备份\"没有改任何东西；\n· **排除项 2：不是崩溃、不是磁盘满** —— launchd.out.log 末条为 **\"IBC terminated by SIGTERM\"** +\n\"GATEWAY 10.50 has finished\"（11/27 23:19），是被信号杀掉；而 err.log 里 \"No space left on device\"\n全部是 **11/14 18:30** 的旧记录，实测当前 / 卷可用 **16Gi**（Data 92% 但未满）⇒ 两项均排除；\n· 代理仍是死的，但症状已变：经 7897 出网 **http=000 / t=6.03s**（12:53 档是 SSL_ERROR_SYSCALL），\n同 URL 直连 200 / 0.69s ⇒ 代理进程活着、转发功能已坏；\n· 事件源本轮重新实取（13:54:07 ET，Fed 200 / FF 200，均 --noproxy 直连）：剩余时段 USD 中/高冲击 **0 条**；\n· **本轮未执行任何修复动作**：bootstrap/kickstart 网关属基础设施变更、且坏代理上启动会制造 IBKR 登录失败\n（有账户锁定风险），无人值守下不赌 —— 处置命令见 handoff_actions。\n==============================================================================",
+   "market": {
+    "spot": null,
+    "spot_note": "降级模式无此数据：7497 无 LISTEN、无 java 进程，REALTIME / FROZEN 两通道均未建立；watcher 日志今日 spot 非空计数 = 0 ⇒ 不给估算值、不沿用 11/25 旧价。",
+    "open_rth": null,
+    "day_high": null,
+    "day_low": null,
+    "prev_close": null,
+    "vwap": null,
+    "volume": null,
+    "gap_direction": "降级模式无此数据（无今日 spot，缺口是否存在都不可判定）",
+    "daily_iv_pct": "降级模式无此数据",
+    "expected_low": "降级模式无此数据",
+    "expected_high": "降级模式无此数据",
+    "sigma_1": null,
+    "sigma_1_remaining": "降级模式无此数据（1σ = IV × spot × √t；IV 与 spot 两项输入皆无。剩余 2h07m 到 16:00 ET、1h37m 到 15:30 ET 开仓截止，均按真实剩余时间记录，但无从折算）",
+    "atm_straddle": "降级模式无此数据",
+    "nq_futures": "降级模式无此数据（网关未运行）",
+    "hv": "降级模式无此数据",
+    "iv_percentile": "降级模式无此数据",
+    "greeks": "降级模式无此数据",
+    "put_call_ratio": "降级模式无此数据",
+    "option_wall": null,
+    "option_wall_note": "无墙数据（本轮 13:53:29 ET option_wall_scan 实跑 errno 61；data/option_wall_latest.json 仍为 11/25 04:03 CST 快照，md5=410770b82669899a11d2a1be0b4dc180 未变，且该快照对应 **11/24 到期链**，已过期 3 个交易日）",
+    "data_quality": "no_data_channel_down（网关 job 不在 Bootstrap 域 + 代理 7897 已坏，双重阻断；本轮另排除配置改坏与磁盘满两项）",
+    "last_known_reference": "2026-11-25 10:51:46 ET @ 611.29 — **仅作历史参照，禁止当今日 spot / 禁止据此推点位**"
+   },
+   "regime_day": null,
+   "scenarios": [
+    {
+     "name": "A-右侧突破买入",
+     "rationale": "【禁用理由 = 输入不存在，不是算不出】\n① 本轮实跑：clientId 7（13:53:23 ET，13:53:26 ET 复跑确认可复现）、clientId 8（13:53:29 ET）、option_wall_scan（13:53:29 ET）全部 ConnectionRefused(61)。\n② 无 spot ⇒「主阻力之上 / 主支撑之下 / 主支撑回踩」三种布点语义全部失去参照物。\n③ 无实报链 ⇒ 无法取整美元 0DTE 档（红线：严禁用\"现价±N 点\"造档位）；无 IV ⇒ 无法核 target 与剩余 1σ 匹配。\n④ 规则⑦只禁止\"因市况不符\"禁用突破型；本档禁用理由是**数据通路**（点位失效/结构不可判定），不违反⑦。\n⑤ 规则①「不以曾触发过作废」本档同样遵守：这些形态今天**零触发**（watcher state 恒 IDLE、fills=0），禁用与冷却无关。",
+     "pattern": "A",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "连续2根1分钟K线收盘价站上 trigger_level",
+     "structure": "single_call",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "trend"
+    },
+    {
+     "name": "B-右侧跌破追空",
+     "rationale": "【禁用理由 = 输入不存在，不是算不出】\n① 本轮实跑三通道均 errno 61（时间戳见 disabled_reason），未沿用上一档结论。\n② 无 spot ⇒ 无法定义\"跌破哪一簇支撑\"；无分钟线 ⇒ 无法确认量能放大条件。\n③ 无实报链 ⇒ 无法取合法 put 行权价与 debit；无 IV ⇒ 无法核 target 与剩余 1σ（剩余仅 2h07m，午后 theta 极陡，更需要实报 IV 才能定价）。\n④ 规则⑦同样适用：禁用理由是数据通路，不是市况；故未以\"震荡市\"为由禁用。\n⑤ 今日零触发、零持仓，与冷却/fresh-cross 无关。",
+     "pattern": "B",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "连续2根1分钟K线收盘价跌破 trigger_level 且量能放大",
+     "structure": "single_put",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "trend"
+    },
+    {
+     "name": "C-左侧回踩确认买入",
+     "rationale": "【禁用理由 = 输入不存在】\n① C 类是四形态中对定价最敏感的一类：口径⑥-b 要求按 trigger_level × 1.0010 单腿重定价，再卡 $100–$240；无链 ⇒ 既无 trigger_level 也无 strike。\n② 历史教训（9/29 C4 @738.6）：按触发位定价 $148，实际成交膨胀到 $195 → 9 分钟止损 −$57 ⇒ 这一类**绝不允许**用估算值替代实报定价。\n③ 本轮无 spot / 无分钟线 ⇒ \"曾跌破、现站上\"的判定本身也无数据支撑。",
+     "pattern": "C",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "曾跌破 trigger_level 且当前 1 分钟收盘站上",
+     "structure": "single_call",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "range"
+    },
+    {
+     "name": "D-假突破反手做空",
+     "rationale": "【禁用理由 = 输入不存在】\n① D 的本质是\"先有假突破\"——需 spot 与分钟线共同刻画；本轮两者皆无。\n② 无实报链 ⇒ put 行权价与 debit 不可定；口径⑥-c 的方向系数（空头 ×0.9975）无被乘数。\n③ 规则⑦的爆量例外由 watcher 处理，与本档禁用无关（本档根本没写出可 armed 的形态）。",
+     "pattern": "D",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "突破后回落至 trigger_level 下方且 1 分钟收盘确认",
+     "structure": "single_put",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "trend"
+    }
+   ],
+   "enabled_count": 0,
+   "placeholder": true
   }
  ],
  "order_events": [],
