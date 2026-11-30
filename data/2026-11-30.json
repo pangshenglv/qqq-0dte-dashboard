@@ -1,6 +1,133 @@
 {
  "date": "2026-11-30",
- "snapshots": [],
+ "snapshots": [
+  {
+   "file": "daily_20261130_0856_c23ee4d405",
+   "kind": "premarket",
+   "label": "盘前方案",
+   "sort_key": "08:56",
+   "generated_at": "08:56 ET",
+   "data_source": "tws_local",
+   "refresh_status": null,
+   "placeholder_hint": false,
+   "note": "==============================================================================\nQQQ 0DTE 方案 — 美东交易日 2026-11-30（周一）· 盘前档\n\n第1行｜数据获取时间 / 数据源：08:56 ET 定稿；实测窗口 08:53–08:57 ET；data_source = tws_local（降级通道）\n结论：**三通道全部失败，零行情取回**。根因不是 IB 服务器不可达，是**两条腿同时断了**：\n(a) IB Gateway 进程根本没在跑（LaunchAgent com.qqq.gateway 未加载）⇒ 7497/7496 无监听；\n(b) 即便起来，登录也会死在代理 —— JVM 走 127.0.0.1:7897，而该代理上游已坏（http 502 / https TLS 000），\n直连 hdc1.ibllc.com:4001 反而 TLS 握手成功（1.20s，证书有效）⇒ 故障点在代理，不在网络、不在 IB。\n· tools/tws_snapshot.py（clientId 7）→ 分别用 system python3 与 venv python 实跑：\nsystem python3: ModuleNotFoundError: No module named 'ib_async'\nvenv python ok（ib_async 2.1.0）但 socket 层 7497 即 ConnectionRefusedError(61)\n· ad-hoc clientId 9（reqMarketDataType(2)+reqTickers 冻结通道）→ 同一 errno 61：\n端口未 LISTEN，TCP 层就失败，**走不到 frozen 那一步**（不是「冻结价也取不到」，是「连不上」）\n· tools/option_wall_scan.py → 同一 errno 61；data/option_wall_latest.json md5 未变（410770b8…）\n· lsof -nP -iTCP -sTCP:LISTEN → 7497/7496/4001/4002 全无监听；nc -z 127.0.0.1 7497 → exit 1\n第2行｜期权墙摘要：**无墙数据**。data/option_wall_latest.json 仍停在 Nov 25 04:03 CST（= ET 2026-11-24 15:03），\n即 **11/24 到期链**（spot 634.54 / P-C 1.19 / call 2,227,387 / put 2,642,744；\ntop3 墙：640C 325,493 · 635P 278,660 · 638P 221,415）—— 已过期 3 个交易日（11/25、11/27、今日），\n本轮扫描在连接阶段即失败、md5 与 mtime 均未变 ⇒ 今日不可复用为墙锚点。\n第3行｜当日事件：**非 FOMC 日、非四巫日、非半日市**（Nasdaq 官方假日表 200 实取，11/30 不在表内 ⇒ 正常全日交易，\n下一次早收 = 12/24 13:00 ET）。今日 USD 事件仅 1 条 Low：Chicago PMI 09:45 ET（fcst 54.2 / prev 55.3）。\n本周真正的风险点在下半周：12/04 08:30 ET 非农（High，fcst 92K / prev 165K）+ 12/08-09 FOMC。\n\n【结论】今日 **不可布点**。这不是「休市」也不是「无事件」—— 11/30 是**正常全日交易日**，\n0DTE 真实到期于 16:00 ET；缺的是**我们这一侧的数据通路**（网关未运行 + 代理上游失效）。\npremarket_prompt「行权价合法性硬校验」要求行权价必须是整数且**能从实报链逐条核对到**；\n今日 spot / 0DTE 链 / IV 三项输入全缺 ⇒ 无合法行权价、无合法 expected_debit\n⇒ A–D 全部 enabled: false；E 为「不交易」立场。\n⚠️ 本档**没有**用「现价 ± 若干点」造任何行权价；**没有**把 11/24–11/27 的旧点位改写成今日实报；\n**没有**把工具故障写成「无事件」或「无重大事件」。三项均为明文红线。\n==============================================================================",
+   "market": {
+    "spot_premarket": "无数据（7497 无监听：clientId 7 与 clientId 9 均 errno 61，REALTIME/FROZEN 两条通道都未建立）",
+    "daily_iv_pct": "降级模式无此数据",
+    "expected_low": "降级模式无此数据",
+    "expected_high": "降级模式无此数据",
+    "sigma_1": "降级模式无此数据",
+    "atm_straddle": "降级模式无此数据",
+    "nq_futures": "降级模式无此数据（网关未运行，期货通道不可达）",
+    "hv": "降级模式无此数据",
+    "iv_percentile": "降级模式无此数据",
+    "greeks": "降级模式无此数据",
+    "put_call_ratio": "降级模式无此数据",
+    "option_wall": "无墙数据",
+    "option_wall_note": "data/option_wall_latest.json 为 11/24 到期链（ET 2026-11-24 15:03，spot 634.54，P-C 1.19），已过期 3 个交易日 ⇒ 不可复用；本轮扫描 errno 61，md5 410770b8… 与 mtime Nov 25 04:03 均未变。",
+    "data_quality": "no_data",
+    "1sigma_note": "**无法计算，且拒绝给估算值**。1σ = 日度 IV × spot × 常数：今日 spot 缺、链缺、IV 不可反解， 三项输入全无。用 11/25 的旧 IV 乘假想 spot 属「用估算值冒充实报」，明文禁止。 ⇒ expected_low / expected_high / sigma_1 全部留「降级模式无此数据」。 （按 premarket_prompt 第 2 步的阶梯，本应「连冻结价也取不到 → BS + 反解 IV 做模型估值」；\n 但 BS 估值同样需要 IV 与行权价输入 —— 二者都要求实报链，链缺则模型链也无从建立，\n 强行给数只会产出「现价 ± N 点」式假档位 ⇒ 停止在这一层，不强推。）",
+    "last_known_reference": {
+     "caveat": "以下为 2026-11-25 最后一次真实数据；本档未用它计算任何点位，也不得作为今日 spot。",
+     "last_real_tick": 611.29,
+     "last_real_tick_at": "2026-11-25 10:51:46 ET",
+     "prev_close_20261125": 638.1,
+     "open_20261125": 617.1,
+     "high_20261125_valid_segment": 619.38,
+     "low_20261125_valid_segment": 607.83,
+     "vwap_20261125_last": 612.998,
+     "source": "config/daily_20261126.yaml 的 last_known_reference（内含 logs/spot_5s_20261125.csv 复算记录）"
+    }
+   },
+   "regime_day": null,
+   "scenarios": [
+    {
+     "name": "A-右侧突破买入",
+     "rationale": "【禁用 · 理由是「输入不存在」，不是「算不出」】\n① A 需要三样东西：可核实的阻力位、整数行权价的今日 0DTE 合约、按触发位算出的单腿 debit。\n   今日三者同时缺失：无 spot（无法定义盘前位置与开盘缺口方向）、无链（无整数档可核对）、无 IV（无法定价）。\n② 强行布点的唯一出路是「现价 ± 若干点」推算行权价 —— 这正是 2026-10-02 导致\n   watcher 抛 ValueError: can't be hashed、系统停摆 32 分钟的违规写法，明文红线。\n③ 规则「震荡市不得禁用突破型 A/B」不适用：该规则约束的是「有交易日、仅市况不利」的情形，\n   靠 watcher 的 G5b 闸门盘中处置。今日问题在方案层无数据可布，不是市况判断；\n   没有点位，G5b 也没有处置对象。\n④ 今日为**全日市**（16:00 ET 到期），时间窗完整，但链路断开使「时间窗完整」这件事没有价值。\n",
+     "pattern": "A",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "连续2根1分钟K线收盘价站上 trigger_level",
+     "structure": "single_call",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "trend"
+    },
+    {
+     "name": "B-右侧跌破追空",
+     "rationale": "【禁用】与 A 同一根因。补充两点：\n① B 判据要求「量能放大」，而今日无分钟线 ⇒ 量能基准（前 30 根 RTH 量中位）不存在，连触发条件都无法定义；\n② 结构背景提示（非点位，仅方向性风险）：11/25 全市场大幅下挫（prev_close 638.10 → 收 611 附近），\n   11/26 休市、11/27 半日市（且本系统 11/27 无数据、无交易），**跨 5 天的信息真空 + 周末**，\n   开盘缺口方向极不确定。这正是「无数据日绝不布点」最该被遵守的一天 ——\n   布点等于用 5 天前的旧结构去赌今日的缺口。\n",
+     "pattern": "B",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "连续2根1分钟K线收盘价跌破 trigger_level 且量能放大",
+     "structure": "single_put",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "trend"
+    },
+    {
+     "name": "C-左侧回踩确认买入",
+     "rationale": "【禁用】C 的定价口径要求按 trigger_level × 1.0010（最坏追价点）反算单腿 debit，且结果须落在\n100–240 区间（9/29 C4 教训：按触发位定价 148、实际成交 195、9 分钟后止损 −57）。\n今日无 trigger_level、无实报链 ⇒ 输入为空，口径无从施加。\nC 类「左侧更轻」的仓位纪律（取更虚值腿或 enabled:false）今日**恰好落到后者**：\n单腿 1 张已是最小单位，无数据即取 enabled: false ✓，未用价差替代 ✗。\n",
+     "pattern": "C",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "价格跌破 trigger_level 后1分钟K线收盘重新站上",
+     "structure": "single_call",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "any"
+    },
+    {
+     "name": "D-假突破反手做空",
+     "rationale": "【禁用】D 依赖「先突破、再于 15 分钟内跌回」的时间序列，且需要与 A 共用一个阻力锚点。\n今日无 bar 序列、无锚点 ⇒ 前提不成立；同样无实报链 ⇒ 无合法行权价。\n另：D 与 A 共用触发位时会形成双向绞肉风险，无数据日连这个风险都不该被创造出来。\n",
+     "pattern": "D",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "价格收盘突破 trigger_level 后15分钟内1分钟K线收盘跌回下方",
+     "structure": "single_put",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "any"
+    },
+    {
+     "name": "E-横盘观望",
+     "rationale": "【不交易 · 全时段】今日唯一正确动作是不交易：数据通路中断（网关未运行 + 代理上游失效），\n而机器可读方案的行权价红线要求实报链核对 ⇒ 零合法点位。\nE 的 enabled: true 仅表示「不交易」立场有效（watcher 只认 pattern A–D，E 不产生任何下单路径）。\n若盘中人工恢复网关，应**重新跑一次完整盘前/盘中流程**（新 spot / 新链 / 新 IV / 重算 1σ 与点位），\n而不是把本档任何 null 或 11/25 旧值当起点。\n",
+     "pattern": "E",
+     "enabled": true,
+     "trigger_level": null,
+     "trigger_rule": null,
+     "structure": null,
+     "legs": null,
+     "max_debit": null,
+     "target_zone": null,
+     "target": null,
+     "invalid_level": null,
+     "regime": null
+    }
+   ],
+   "enabled_count": 1
+  }
+ ],
  "order_events": [],
  "roundtrips": [],
  "realized_pnl": 0
