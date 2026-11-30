@@ -730,15 +730,15 @@
    "enabled_count": 0
   },
   {
-   "file": "daily_20261130_1453_90f345f7fc_pm",
+   "file": "daily_20261130_1453_33bbb6ef6e_pm",
    "kind": "pm",
    "label": "盘中刷新 14:53 ET",
    "sort_key": "14:53",
    "generated_at": "14:53 ET",
    "data_source": "tws_local",
-   "refresh_status": "placeholder",
-   "placeholder_hint": true,
-   "note": "==============================================================================\nQQQ 0DTE 方案 — 美东交易日 2026-11-30（周一）· 盘中刷新档 13:53 ET（第 5/7 档）\n\n【本档结论 · 一句话】今日收工：三通道本轮（13:53 ET）逐条重跑仍全 errno 61，零行情 ⇒ A–D 全 enabled: false。\n\n【本档相对 12:53 档的新增事实（本轮实跑，不是照抄上一档）】\n· 三通道**逐条重跑**（13:53:23 / 13:53:26 / 13:53:29 ET），非沿用上一档结论；\n· **排除项 1：IBC 配置不是元凶** —— 11/27 23:13 的 config.ini.bak 与现役 config.ini **diff 为空、逐字节一致**\n（两者均 2228 bytes，现役 mtime 仍为 10/09 17:51）⇒ 停机前那次\"配置备份\"没有改任何东西；\n· **排除项 2：不是崩溃、不是磁盘满** —— launchd.out.log 末条为 **\"IBC terminated by SIGTERM\"** +\n\"GATEWAY 10.50 has finished\"（11/27 23:19），是被信号杀掉；而 err.log 里 \"No space left on device\"\n全部是 **11/14 18:30** 的旧记录，实测当前 / 卷可用 **16Gi**（Data 92% 但未满）⇒ 两项均排除；\n· 代理仍是死的，但症状已变：经 7897 出网 **http=000 / t=6.03s**（12:53 档是 SSL_ERROR_SYSCALL），\n同 URL 直连 200 / 0.69s ⇒ 代理进程活着、转发功能已坏；\n· 事件源本轮重新实取（13:54:07 ET，Fed 200 / FF 200，均 --noproxy 直连）：剩余时段 USD 中/高冲击 **0 条**；\n· **本轮未执行任何修复动作**：bootstrap/kickstart 网关属基础设施变更、且坏代理上启动会制造 IBKR 登录失败\n（有账户锁定风险），无人值守下不赌 —— 处置命令见 handoff_actions。\n==============================================================================",
+   "refresh_status": "final",
+   "placeholder_hint": false,
+   "note": "==============================================================================\nQQQ 0DTE 方案 — 美东交易日 2026-11-30（周一）· 盘中刷新档 14:53 ET（第 6/7 档）\n\n【本档结论 · 一句话】今日收工：三通道本轮（14:53 ET）逐条重跑仍全 errno 61，零行情 ⇒ A–D 全 enabled: false。\n\n【本档相对 13:53 档的新增事实（本轮实跑，不是照抄上一档）】\n· 三通道**逐条重跑**（14:53:27 tws_snapshot / 14:53:30 pm_analysis / 14:53:33 wall_scan），非沿用上一档结论；\n· **本档新钉死第 2 环的机制（前五档只到\"JVM 继承系统代理\"的推断）**：\n`~/kimi/ibc/gw-settings/jts.ini` **硬编码 `HttpProxyHost=127.0.0.1` / `HttpProxyPort=7897`**（第 32/34 行），\n且 launcher.log 2026-11-27 23:17:05 逐行为 `PROXY Set HTTP proxy 127.0.0.1:7897` ⇒\n**网关是强制走 7897 的，不是\"继承\"** ⇒ 即便把系统代理关掉，网关仍会登录失败。\n这一条把修复路径从\"改系统设置\"收窄为\"要么修好 7897 上游、要么注释 jts.ini 这两行\"（二者都要重启网关）✗ 不能只改 scutil；\n· **看门狗也死了（本轮首次列出全量差集）**：~/Library/LaunchAgents 有 6 个 qqq plist，域内只有 3 个 job\n（watcher 40748 / dashboard-export / dashboard-local 52311）⇒ **com.qqq.gateway、com.qqq.gateway-restart、\ncom.qqq.session-watchdog 三者全缺** ⇒ 网关停机 3 天无人拉起，根因是\"自动拉起路径整组缺失\"，不是偶发；\n· 代理症状第 3 次变形：经 7897 出网 **http=000 / t=0.20s（SSL_ERROR_SYSCALL 秒失败）**（13:53 档是 6.03s 超时、\n12:53 档是 SYSCALL 挂起），直连 Fed 200 / 0.48s、FF 200 / 0.75s ⇒ 代理转发层已从\"挂起\"变为\"立即拒绝\"；\n· 事件源本轮重新实取（14:53:44 ET，Fed 200 / FF 200，均 --noproxy 直连）：今日 USD 仅 Chicago PMI（Low，09:45，已过），\n剩余时段 USD 中/高冲击 **0 条**；今日**非 FOMC 日**（官方日历 2026 全年 8 场已解析，下一场 12/08–09）；\n· **本轮未执行任何修复动作**：改 jts.ini / bootstrap 网关属基础设施变更，需用户授权（见 handoff_actions）。\n==============================================================================",
    "market": {
     "spot": null,
     "spot_note": "降级模式无此数据：7497 无 LISTEN、无 java 进程，REALTIME / FROZEN 两通道均未建立；watcher 日志今日 spot 非空计数 = 0 ⇒ 不给估算值、不沿用 11/25 旧价。",
@@ -753,7 +753,7 @@
     "expected_low": "降级模式无此数据",
     "expected_high": "降级模式无此数据",
     "sigma_1": null,
-    "sigma_1_remaining": "降级模式无此数据（1σ = IV × spot × √t；IV 与 spot 两项输入皆无。剩余 2h07m 到 16:00 ET、1h37m 到 15:30 ET 开仓截止，均按真实剩余时间记录，但无从折算）",
+    "sigma_1_remaining": "降级模式无此数据（1σ = IV × spot × √t；IV 与 spot 两项输入皆无。剩余 1h07m 到 16:00 ET、37m 到 15:30 ET 开仓截止，均按真实剩余时间记录，但无从折算）",
     "atm_straddle": "降级模式无此数据",
     "nq_futures": "降级模式无此数据（网关未运行）",
     "hv": "降级模式无此数据",
@@ -761,15 +761,15 @@
     "greeks": "降级模式无此数据",
     "put_call_ratio": "降级模式无此数据",
     "option_wall": null,
-    "option_wall_note": "无墙数据（本轮 13:53:29 ET option_wall_scan 实跑 errno 61；data/option_wall_latest.json 仍为 11/25 04:03 CST 快照，md5=410770b82669899a11d2a1be0b4dc180 未变，且该快照对应 **11/24 到期链**，已过期 3 个交易日）",
-    "data_quality": "no_data_channel_down（网关 job 不在 Bootstrap 域 + 代理 7897 已坏，双重阻断；本轮另排除配置改坏与磁盘满两项）",
+    "option_wall_note": "无墙数据（本轮 14:53:33 ET option_wall_scan 实跑 errno 61；data/option_wall_latest.json 仍为 11/25 04:03 CST 快照，md5=410770b82669899a11d2a1be0b4dc180 未变，且该快照对应 **11/24 到期链**，已过期 3 个交易日）",
+    "data_quality": "no_data_channel_down（网关三个 job 不在 Bootstrap 域 + jts.ini 硬编码坏代理 7897，双重阻断；本轮另把\"强制走代理\"机制钉死）",
     "last_known_reference": "2026-11-25 10:51:46 ET @ 611.29 — **仅作历史参照，禁止当今日 spot / 禁止据此推点位**"
    },
    "regime_day": null,
    "scenarios": [
     {
      "name": "A-右侧突破买入",
-     "rationale": "【禁用理由 = 输入不存在，不是算不出】\n① 本轮实跑：clientId 7（13:53:23 ET，13:53:26 ET 复跑确认可复现）、clientId 8（13:53:29 ET）、option_wall_scan（13:53:29 ET）全部 ConnectionRefused(61)。\n② 无 spot ⇒「主阻力之上 / 主支撑之下 / 主支撑回踩」三种布点语义全部失去参照物。\n③ 无实报链 ⇒ 无法取整美元 0DTE 档（红线：严禁用\"现价±N 点\"造档位）；无 IV ⇒ 无法核 target 与剩余 1σ 匹配。\n④ 规则⑦只禁止\"因市况不符\"禁用突破型；本档禁用理由是**数据通路**（点位失效/结构不可判定），不违反⑦。\n⑤ 规则①「不以曾触发过作废」本档同样遵守：这些形态今天**零触发**（watcher state 恒 IDLE、fills=0），禁用与冷却无关。",
+     "rationale": "【禁用理由 = 输入不存在，不是算不出】\n① 本轮实跑：clientId 7（14:53:27 ET）、clientId 8（14:53:30 ET）、option_wall_scan（14:53:33 ET）全部 ConnectionRefused(61)。\n② 无 spot ⇒「主阻力之上 / 主支撑之下 / 主支撑回踩」三种布点语义全部失去参照物。\n③ 无实报链 ⇒ 无法取整美元 0DTE 档（红线：严禁用\"现价±N 点\"造档位）；无 IV ⇒ 无法核 target 与剩余 1σ 匹配。\n④ 规则⑦只禁止\"因市况不符\"禁用突破型；本档禁用理由是**数据通路**（点位失效/结构不可判定），不违反⑦。\n⑤ 规则①「不以曾触发过作废」本档同样遵守：这些形态今天**零触发**（watcher state 恒 IDLE、fills=0），禁用与冷却无关。",
      "pattern": "A",
      "enabled": false,
      "trigger_level": null,
@@ -786,7 +786,7 @@
     },
     {
      "name": "B-右侧跌破追空",
-     "rationale": "【禁用理由 = 输入不存在，不是算不出】\n① 本轮实跑三通道均 errno 61（时间戳见 disabled_reason），未沿用上一档结论。\n② 无 spot ⇒ 无法定义\"跌破哪一簇支撑\"；无分钟线 ⇒ 无法确认量能放大条件。\n③ 无实报链 ⇒ 无法取合法 put 行权价与 debit；无 IV ⇒ 无法核 target 与剩余 1σ（剩余仅 2h07m，午后 theta 极陡，更需要实报 IV 才能定价）。\n④ 规则⑦同样适用：禁用理由是数据通路，不是市况；故未以\"震荡市\"为由禁用。\n⑤ 今日零触发、零持仓，与冷却/fresh-cross 无关。",
+     "rationale": "【禁用理由 = 输入不存在，不是算不出】\n① 本轮实跑三通道均 errno 61（时间戳见 disabled_reason），未沿用上一档结论。\n② 无 spot ⇒ 无法定义\"跌破哪一簇支撑\"；无分钟线 ⇒ 无法确认量能放大条件。\n③ 无实报链 ⇒ 无法取合法 put 行权价与 debit；无 IV ⇒ 无法核 target 与剩余 1σ（剩余仅 1h07m，尾盘 theta 极陡，更需要实报 IV 才能定价）。\n④ 规则⑦同样适用：禁用理由是数据通路，不是市况；故未以\"震荡市\"为由禁用。\n⑤ 今日零触发、零持仓，与冷却/fresh-cross 无关。",
      "pattern": "B",
      "enabled": false,
      "trigger_level": null,
@@ -836,8 +836,7 @@
      "regime": "trend"
     }
    ],
-   "enabled_count": 0,
-   "placeholder": true
+   "enabled_count": 0
   }
  ],
  "order_events": [],
