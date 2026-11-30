@@ -837,6 +837,115 @@
     }
    ],
    "enabled_count": 0
+  },
+  {
+   "file": "daily_20261130_1553_dfc9e1c85d_pm",
+   "kind": "pm",
+   "label": "盘中刷新 15:53 ET",
+   "sort_key": "15:53",
+   "generated_at": "15:53 ET",
+   "data_source": "tws_local",
+   "refresh_status": "final",
+   "placeholder_hint": false,
+   "note": "==============================================================================\nQQQ 0DTE 方案 — 美东交易日 2026-11-30（周一）· 盘中刷新档 15:53 ET（第 7/7 档 · 当日最后一档）\n\n【本档结论 · 一句话】今日收工：三通道本轮（15:53 ET）逐条重跑仍全 errno 61，零行情；且开仓窗已于 15:30 关闭、\nwatcher 已于 15:45:36 ET 记录 shutdown 转入休眠 ⇒ A–D 全 enabled: false。\n\n【本档相对 14:53 档的新增事实（本轮实跑 / 本轮重取，不是照抄上一档）】\n· 三通道逐条重跑：15:53:2x tws_snapshot / pm_analysis / wall_scan，全部 errno 61，非沿用上一档结论；\n· ★ **本档首次把\"机制层阻断\"钉死（与数据层无关的第二重阻断）**：\nlogs/20261130.jsonl 于 **15:45:36.12 ET** 记录 `{\"event\": \"shutdown\", \"note\": \"交易时段结束，转入休眠\"}`；\nwatcher.py:2493-2500 的 session_loop 在 `t >= \"15:45\"` 时 return，main() 日循环条件为\n`n.weekday() < 5 and \"09:05\" <= t < \"15:45\"` ⇒ **15:45 之后整机进入 sleep_until(\"09:05\") 休眠**。\n因此本档 15:53 写出的 pm.yaml **不会被热加载**（maybe_reload_pm 只在 session_loop 内逐秒调用），\n且 entry_window=09:30–15:30 已过、flat_by=15:30 已过 ⇒ **即便行情此刻恢复,本档也不可能产生任何委托** ✓\n（当前进程虽仍存活,但其在跑的只是 _archive_after_close 的 15 秒重连等待循环,到 16:00:30 后归档即睡）；\n· 端口/进程（15:53:18-19 ET 复测）：nc -z 127.0.0.1 7497/7496/4001/4002/4003 **全 CLOSED**；ps 无 ibgateway/IBGW/jts/ibcalpha/IBC；\nlaunchctl list | grep qqq 仍只有 3 条（watcher 40748 / dashboard-export / dashboard-local 52311）⇒ gateway、gateway-restart、\nsession-watchdog 三者**连续第 3 天**不在 Bootstrap 域（14:53 档已定性，本轮复核未变）；\n· 代理层**症状第 4 次变形**（本轮 15:54 复测）：nc 7897 → OPEN；经 7897 取 Fed → **http=000 / t=8.11s（超时）**\n（14:53 档为 0.20s 秒拒、13:53 档 6.03s、12:53 档挂起）⇒ 同一个坏上游在\"秒拒/挂起/超时\"之间抖动；\n同 URL `--noproxy '*'` 直连 → **200 / 0.29s** ⇒ 网络与目标站点均正常，故障锚定在代理转发层；\n`~/kimi/ibc/gw-settings/jts.ini`（mtime 11/27 23:17）第 32/34 行仍硬编码 HttpProxyHost=127.0.0.1 / HttpProxyPort=7897（本轮重读，未改）；\n· 事件源本轮重新实取（Fed 200 / FF 200，--noproxy 直连）：今日 USD 仅 Chicago PMI（Low，09:45，已过），剩余时段 USD 中/高冲击 0 条；\n今日非 FOMC 日（官方日历 2026 全年 8 场已解析，下一场 12/08–09）；\n· **本轮未执行任何修复动作**：改 jts.ini / bootstrap 网关属基础设施变更，需用户授权（见 handoff_actions）。\n==============================================================================",
+   "market": {
+    "spot": null,
+    "spot_note": "降级模式无此数据：7497 无 LISTEN、无 java 进程，REALTIME / FROZEN 两通道均未建立；watcher 日志今日 spot 非空计数 = 0 ⇒ 不给估算值、不沿用 11/25 旧价。",
+    "open_rth": null,
+    "day_high": null,
+    "day_low": null,
+    "prev_close": null,
+    "vwap": null,
+    "volume": null,
+    "gap_direction": "降级模式无此数据（无今日 spot，缺口是否存在都不可判定）",
+    "daily_iv_pct": "降级模式无此数据",
+    "expected_low": "降级模式无此数据",
+    "expected_high": "降级模式无此数据",
+    "sigma_1": null,
+    "sigma_1_remaining": "降级模式无此数据（1σ = IV × spot × √t；IV 与 spot 两项输入皆无）。剩余时长本身已确认：15:53 → 16:00 ET = 7 分钟；0DTE 今日 16:00 到期；开仓窗已于 15:30 关闭（剩余 0）。",
+    "atm_straddle": "降级模式无此数据",
+    "nq_futures": "降级模式无此数据（网关未运行）",
+    "hv": "降级模式无此数据",
+    "iv_percentile": "降级模式无此数据",
+    "greeks": "降级模式无此数据",
+    "put_call_ratio": "降级模式无此数据",
+    "option_wall": null,
+    "option_wall_note": "无墙数据（本轮 15:53:3x ET option_wall_scan 实跑 errno 61；data/option_wall_latest.json 仍为 11/25 04:03 快照，md5=410770b82669899a11d2a1be0b4dc180 未变，且该快照对应 11/24 到期链，已过期 3 个交易日）",
+    "data_quality": "no_data_channel_down（网关三个 job 不在 Bootstrap 域 + jts.ini 硬编码坏代理 7897；另加机制层：watcher 15:45 休眠 + 开仓窗关闭）",
+    "last_known_reference": "2026-11-25 10:51:46 ET @ 611.29 — **仅作历史参照，禁止当今日 spot / 禁止据此推点位**"
+   },
+   "regime_day": null,
+   "scenarios": [
+    {
+     "name": "A-右侧突破买入",
+     "rationale": "【禁用理由 = 输入不存在 + 机制不可执行，不是算不出】 ① 本轮实跑：tws_snapshot（clientId 7）/ pm_analysis（clientId 8）/ wall_scan 全部 ConnectionRefused(61)。 ② 无 spot ⇒ 主阻力之上 / 主支撑之下 / 主支撑回踩三种布点语义全部失去参照物。 ③ 无实报链 ⇒ 无法取整美元 0DTE 档（红线：严禁用现价±N 点造档位）；无 IV ⇒ 无法核 target 与剩余 1σ。 ④ 规则⑦只禁止因市况不符禁用突破型；本档禁用理由是数据通路 + 开仓窗已闭，不违反⑦。 ⑤ 规则①不以曾触发过作废：这些形态今天零触发（state 恒 IDLE、fills=0），禁用与冷却无关。",
+     "pattern": "A",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "连续2根1分钟K线收盘价站上 trigger_level",
+     "structure": "single_call",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "trend"
+    },
+    {
+     "name": "B-右侧跌破追空",
+     "rationale": "【禁用理由 = 输入不存在 + 机制不可执行】 ① 无 spot ⇒ 无法定义跌破哪一簇支撑；无分钟线 ⇒ 无法确认量能放大条件。 ② 无实报链 ⇒ 无法取合法 put 行权价与 debit；无 IV ⇒ 无法核 target 与 1σ（剩余仅 7 分钟，本就不存在可等待的触发窗口）。 ③ 规则⑦不适用于本档理由：禁用不是因市况，而是输入缺失 + 不可执行。 ④ 今日零触发、零持仓，与冷却/fresh-cross 无关。",
+     "pattern": "B",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "连续2根1分钟K线收盘价跌破 trigger_level 且量能放大",
+     "structure": "single_put",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "trend"
+    },
+    {
+     "name": "C-左侧回踩确认买入",
+     "rationale": "【禁用理由 = 输入不存在 + 机制不可执行】 ① C 类对定价最敏感：口径⑥-b 要求按 trigger_level×1.0010 重定价再卡 100–240；无链 ⇒ 既无 trigger_level 也无 strike。 ② 历史教训（9/29 C4 @738.6）：按触发位定价 $148，实际成交膨胀到 $195 → 9 分钟止损 −$57 ⇒ 绝不允许用估算值替代实报定价。 ③ 本轮无 spot / 无分钟线 ⇒ 曾跌破、现站上的判定本身也无数据支撑。",
+     "pattern": "C",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "曾跌破 trigger_level 且当前 1 分钟收盘站上",
+     "structure": "single_call",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "range"
+    },
+    {
+     "name": "D-假突破反手做空",
+     "rationale": "【禁用理由 = 输入不存在 + 机制不可执行】 ① D 的本质是先有假突破——需 spot 与分钟线共同刻画；本轮两者皆无。 ② 无实报链 ⇒ put 行权价与 debit 不可定；口径⑥-c 的空头方向系数（×0.9975）无被乘数。 ③ 规则⑦的爆量例外由 watcher 处理，与本档无关（本档未写出任何可 armed 形态）。",
+     "pattern": "D",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "突破后回落至 trigger_level 下方且 1 分钟收盘确认",
+     "structure": "single_put",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "trend"
+    }
+   ],
+   "enabled_count": 0
   }
  ],
  "order_events": [],
