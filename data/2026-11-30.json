@@ -394,15 +394,15 @@
    "enabled_count": 1
   },
   {
-   "file": "daily_20261130_1153_e9b598bd0a_pm",
+   "file": "daily_20261130_1153_4b37ccc720_pm",
    "kind": "pm",
    "label": "盘中刷新 11:53 ET",
    "sort_key": "11:53",
    "generated_at": "11:53 ET",
    "data_source": "tws_local",
-   "refresh_status": "placeholder",
-   "placeholder_hint": true,
-   "note": "==============================================================================\nQQQ 0DTE 方案 — 美东交易日 2026-11-30（周一）· 盘中刷新档 11:53 ET（第 3/7 档 · 占位版）\n\n【本档结论 · 一句话】今日收工：数据通路仍断，10:53 三通道逐一重跑全部 errno 61，\n零行情取回 ⇒ A–D 四条形态零合法输入，全部 enabled: false。\n\n【本档执行了什么（防\"看起来没变就跳过\"）】\n· 幂等保护：写前读上一版 generated_at = \"09:53 ET\" < 本次触发 10:53 ET ⇒ 本轮未被其他 Session 执行过，继续。\n· 步骤 A 完整执行 → 在**输入层**被阻断（无 spot / 无分钟线 / 无链 / 无 IV），非\"因没变化而跳过\"。\n证据：tools/tws_snapshot.py(clientId 7) / tools/pm_analysis.py(clientId 8) / tools/option_wall_scan.py\n本轮**逐个实跑**，全部 ConnectionRefusedError(61)；lsof 7497/7496/4001/4002/4003 无 LISTEN。\n· 步骤 B 完整执行 → 触发位/行权价/target/expected_debit 四类输入同时缺失，任何布点都只能是\n\"现价 ± N 点\"式推算 ⇒ 命中 2026-10-02 红线（假档位 → watcher ValueError 崩溃 32 分钟）。\n· 步骤 C/D 照常执行：D 的质量校验=不适用（无 enabled 形态可校验，非\"校验通过\"）；①-b 见 §today_close。\n· 本轮相对 09:53 档的**新增事实**（见 §refresh_delta_vs_0953）：\n① 根因链补全到\"系统代理\"层：scutil --proxy 显示 HTTP/HTTPS/SOCKS 全指向 127.0.0.1:7897，\n而该代理上游 502 ⇒ JVM 继承系统代理 ⇒ 登录必失败（config.ini 内**无** proxy 键，问题在系统层非 IBC 配置）。\n② 网关自 2026-11-27 23:19 起**再未启动过**（launchd.out.log / ibc-*.txt mtime 均停在 11/27 23:19）⇒ 无新增登录失败，\n也就意味着此刻**没有新增锁定风险**；但反过来，此刻若贸然拉起网关，会在坏代理上重复试登录、重新触发锁定。\n③ 直连 IB hdc1.ibllc.com:4001 **可达**（nc 成功）⇒ 网络与 IB 侧均正常，故障唯一落在代理这一环（可修，且只需修这一环）。\n==============================================================================",
+   "refresh_status": "final",
+   "placeholder_hint": false,
+   "note": "==============================================================================\nQQQ 0DTE 方案 — 美东交易日 2026-11-30（周一）· 盘中刷新档 11:53 ET（第 3/7 档）\n\n【本档结论 · 一句话】今日收工：三通道本轮（11:53 ET）逐一重跑仍全部 errno 61，\n零行情取回 ⇒ A–D 四条形态零合法输入，全部 enabled: false。\n\n【本档相对 10:53 档的新增事实（不是\"照抄上一档\"）】\n· 三通道**逐条重跑**（11:53:47 / 11:53:54 ET），不是沿用上一档结论；\n· **代理层定位更精确**：127.0.0.1:7897 处于 LISTEN 但功能已坏 —— 经它出网 rc=35（SSL connect error，\nhttp=000，6.74s）；同一 URL 走 --noproxy 直连 **HTTP 200 / 0.76s** ⇒ 机器出网正常、IB 侧可达，\n唯一坏在代理这一环（10:53 档记为\"上游 502\"，本档复测表现为 TLS 握手失败，同一故障环的更晚阶段）。\n· 网关仍处停止态（launchd.out.log mtime 停在 11/27 23:19；无 java/IBGW 进程；五个端口全 CLOSED）\n⇒ 本档**没有**新增登录失败，也**没有**新增锁定风险。\n· watcher 热加载自证：本档 placeholder 落盘后，logs/20261130.jsonl 于 11:54:12 ET 记 config_reload ✓\n==============================================================================",
    "market": {
     "spot": null,
     "spot_note": "降级模式无此数据：7497 无 LISTEN，REALTIME/FROZEN 两通道均未建立 ⇒ 不给估算值。",
@@ -412,12 +412,12 @@
     "prev_close": null,
     "vwap": null,
     "volume": null,
-    "gap_direction": "降级模式无此数据（无今日 spot，连缺口是否存在都不可判定）",
+    "gap_direction": "降级模式无此数据（无今日 spot，缺口是否存在都不可判定）",
     "daily_iv_pct": "降级模式无此数据",
     "expected_low": "降级模式无此数据",
     "expected_high": "降级模式无此数据",
     "sigma_1": null,
-    "sigma_1_remaining": "降级模式无此数据（1σ = IV × spot × 常数；两项输入皆无，按剩余 5h07m 折算无从谈起）",
+    "sigma_1_remaining": "降级模式无此数据（1σ = IV × spot × 常数；两项输入皆无；按剩余 4h07m 到 16:00 ET 折算无从谈起）",
     "atm_straddle": "降级模式无此数据",
     "nq_futures": "降级模式无此数据（网关未运行，期货通道不可达）",
     "hv": "降级模式无此数据",
@@ -425,10 +425,10 @@
     "greeks": "降级模式无此数据",
     "put_call_ratio": "降级模式无此数据",
     "option_wall": "无墙数据",
-    "option_wall_note": "data/option_wall_latest.json 仍为 11/24 到期链（ET 2026-11-24 15:03，spot 634.54，P-C 1.19；top3 墙 640C 325,493 / 635P 278,660 / 638P 221,415），已过期 3 个交易日；本轮扫描 errno 61、mtime 与 md5 均未变 ⇒ 不得复用为墙锚点。",
+    "option_wall_note": "data/option_wall_latest.json 仍为 11/24 到期链（ET 2026-11-24 15:03，spot 634.54，P-C 1.19；top3 墙 640C 325,493 / 635P 278,660 / 638P 221,415），已过期 4 个交易日；本轮扫描 errno 61、mtime 与 md5 均未变 ⇒ 不得复用为墙锚点。",
     "data_quality": "no_data",
     "last_known_reference": {
-     "caveat": "以下为 2026-11-25 最后一次真实数据；本档未用它计算任何点位，也不得作为今日 spot / 振幅 / 摆动位。",
+     "caveat": "以下为 2026-11-25 最后一次真实数据；本档未用它计算任何点位。",
      "last_real_tick": 611.29,
      "last_real_tick_at": "2026-11-25 10:51:46 ET",
      "prev_close_20261125": 638.1,
@@ -442,7 +442,7 @@
    "scenarios": [
     {
      "name": "A-右侧突破买入",
-     "rationale": "【禁用 · 理由是「输入不存在」，不是「算不出」】\n① 本档 10:53 重新实跑 clientId 7（tws_snapshot）与 clientId 8（pm_analysis），均 errno 61；\n   7497/7496 无 LISTEN、无 java 进程 ⇒ 今日 RTH 分钟线一根未取回。\n② 无 spot ⇒ 无法定义\"主阻力之上\"；无链 ⇒ 无整数档可核对；无 IV ⇒ 无法按 trigger×1.0025 定价。\n③ 规则⑦（震荡市不得禁用 A/B）不适用：该条款约束\"有交易日、仅市况不利\"，靠 G5b 盘中处置；\n   今日是方案层无输入，G5b 没有处置对象 —— 禁用发生在比\"点位失效\"更靠前的第 0 层。\n④ 规则①（点位失效）同样不适用：没有点位可判失效，也就没有\"曾触发过\"可作废。\n⑤ 今日为全日市（16:00 ET 到期），时间窗完整这件事在链路断开下毫无价值 —— 时间不是瓶颈，数据是。\n",
+     "rationale": "【禁用 · 理由是\"输入不存在\"，不是\"算不出\"】\n① 本轮 11:53:47 ET 重跑 clientId 7（tws_snapshot）、11:53:54 ET 重跑 clientId 8（pm_analysis），均 errno 61；\n   7496/7497 无 LISTEN、无 java 进程 ⇒ 今日 RTH 分钟线一根未取回、0DTE 链一份未取得。\n② 无 spot ⇒ \"主阻力之上\"无定义；无链 ⇒ 无整数档可核对；无 IV ⇒ trigger×1.0025 定价链断裂。\n③ 规则⑦（震荡市不得禁用 A/B）不适用：该条款约束的是\"有数据、仅市况不利\"（交由 G5b 盘中处置）；\n   今日是方案层无输入，G5b 没有处置对象 —— 禁用发生在比\"点位失效\"更靠前的第 0 层（取数层）。\n④ 规则①（点位反复穿越 ≥3 次）同样不适用：没有点位可判失效，也没有\"曾触发过\"可作废。\n⑤ 时间窗完整（全日市、16:00 到期）在链路断开下毫无价值 —— 时间不是瓶颈，数据是。\n",
      "pattern": "A",
      "enabled": false,
      "trigger_level": null,
@@ -459,7 +459,7 @@
     },
     {
      "name": "B-右侧跌破追空",
-     "rationale": "【禁用】与 A 同一根因，另补两点：\n① B 的触发条件含\"量能放大\"，量能基准（前 30 根 RTH 量中位）需要今日 bar 序列 —— 0 根 ⇒ 条件不可定义，\n   不只是数值缺失（缺数值尚可降级，缺序列连降级口径都没有）。\n② 结构背景（非点位，仅方向性风险披露）：11/25 大幅下挫（prev_close 638.10 → 收 611 附近），\n   11/26 休市、11/27 半日市且本系统无数据无交易 ⇒ 今日开盘对着**跨 3 个交易日 + 周末的信息真空**。\n   这种日子布点等于用 11/25 的旧结构赌今日缺口方向，是本系统 11/27 档已明确否定过的做法。\n",
+     "rationale": "【禁用】与 A 同一根因，另补两点：\n① B 的触发条件含\"量能放大\"，其基准（前 30 根 RTH 量中位）需要今日 bar 序列 —— 0 根\n   ⇒ 不只是\"数值缺失\"（缺数值尚可降级），而是\"条件无法定义\"（缺序列连降级口径都没有）。\n② 结构背景（方向性风险披露，非点位）：11/25 大幅下挫（prev_close 638.10 → 收 611 附近），\n   11/26 休市、11/27 半日市且本系统全程无数据 ⇒ 今日开盘面对跨 3 个交易日的信息真空，\n   用 11/25 的旧结构赌今日缺口方向，是 11/27 档已明确否定过的做法。\n",
      "pattern": "B",
      "enabled": false,
      "trigger_level": null,
@@ -476,7 +476,7 @@
     },
     {
      "name": "C-左侧回踩确认买入",
-     "rationale": "【禁用】C 的定价口径要求按 trigger_level × 1.0010（最坏追价点）反算单腿 debit 并落在 100–240\n（9/29 C4 教训：按触发位定价 148、实际成交 195、9 分钟后止损 −57）。\n今日无 trigger_level、无实报链 ⇒ 口径无从施加，C 的\"左侧更轻仓\"纪律直接落到 enabled: false。\n单腿 1 张已是最小单位，无数据即禁用，**未**用价差/多腿替代（单腿口径，SPEC §15）。\n",
+     "rationale": "【禁用】C 的定价口径要求按 trigger_level × 1.0010（最坏追价点）反算单腿 debit 并落在 100–240\n（9/29 C4 教训：按触发位定价 148、实际成交 195、9 分钟后止损 −57）。\n今日无 trigger_level、无实报链 ⇒ 口径无从施加；单腿 1 张已是最小单位，无数据即禁用，\n**未**用价差 / 多腿替代（单腿口径，SPEC §15）。\n",
      "pattern": "C",
      "enabled": false,
      "trigger_level": null,
@@ -493,7 +493,7 @@
     },
     {
      "name": "D-假突破反手做空",
-     "rationale": "【禁用】D 依赖\"先突破、再于 15 分钟内跌回\"的时间序列，且需与 A 共用阻力锚点。\n今日无 bar 序列、无锚点 ⇒ 前提不成立；无实报链 ⇒ 无合法行权价。\n另：D 与 A 共用触发位时天然形成双向绞肉，无数据日连这个风险都不该被创造出来。\n",
+     "rationale": "【禁用】D 需要\"先突破、再 15 分钟内跌回\"两段序列，且其阻力锚点与 A 共用（同一结构）。\n今日 bar 序列为 0 ⇒ 两段都不可观测；且 D 的爆量例外（1 分钟量 ≥ 前 30 根中位 ×5）同样需要 bar 序列。\n规则⑦保留条款在此不适用：watcher 的 G5b 需要 day_regime，而 day_regime 需今日行情才能判定。\n",
      "pattern": "D",
      "enabled": false,
      "trigger_level": null,
@@ -507,25 +507,9 @@
      "target": null,
      "invalid_level": null,
      "regime": "any"
-    },
-    {
-     "name": "E-横盘观望",
-     "rationale": "【不交易 · 全时段】今日唯一正确动作是不交易：系统代理 7897 上游 502（scutil 实取 + curl 502 实测）\n⇒ IB Gateway 无法登录 ⇒ 7497 无监听；watcher 已累积 668 次 reconnect、77 条 notification。\n行权价红线要求实报链核对 ⇒ 零合法点位 ⇒ 零合法形态。\nE 的 enabled: true 仅表示\"不交易\"立场有效（watcher 只认 pattern A–D，E 不产生任何下单路径）。\n若盘中人工恢复代理并拉起网关，应**重跑一次完整盘中刷新**（新 spot / 新链 / 新 IV / 重算剩余 1σ 与点位），\n而不是把本档任何 null 或 11/25 旧值当起点。\n",
-     "pattern": "E",
-     "enabled": true,
-     "trigger_level": null,
-     "trigger_rule": null,
-     "structure": null,
-     "legs": null,
-     "max_debit": null,
-     "target_zone": null,
-     "target": null,
-     "invalid_level": null,
-     "regime": null
     }
    ],
-   "enabled_count": 1,
-   "placeholder": true
+   "enabled_count": 0
   }
  ],
  "order_events": [],
