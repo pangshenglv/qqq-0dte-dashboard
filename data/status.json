@@ -1,19 +1,19 @@
 {
- "generated_at_et": "2026-11-30 16:07:13 ET",
- "generated_at_bj": "2026-12-01 05:07:13",
+ "generated_at_et": "2026-11-30 16:09:22 ET",
+ "generated_at_bj": "2026-12-01 05:09:22",
  "watcher": {
   "alive": true,
   "pid": 40748,
-  "uptime": "02-23:37:03",
+  "uptime": "02-23:39:12",
   "command": "/Users/lps/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/.venv/bin/python3 -u watcher.py",
-  "last_event_age_s": 59,
+  "last_event_age_s": 65,
   "last_event": {
-   "ts": "2026-11-30T16:06:14.472855-05:00",
+   "ts": "2026-11-30T16:08:17.381655-05:00",
    "event": "notification_sent",
    "state": "-",
    "spot": null,
    "level": "alert",
-   "summary": "TWS 断线，重连失败，持续重试"
+   "summary": "收盘终版归档连续 3 次失败，0DTE 数据过期不可再生 —— 请人工补档（AttributeError: 'Watcher' object has no at"
   }
  },
  "gateway": {
