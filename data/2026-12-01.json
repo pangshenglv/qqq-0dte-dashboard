@@ -248,6 +248,129 @@
     }
    ],
    "enabled_count": 1
+  },
+  {
+   "file": "daily_20261201_1054_0de4797d17_pm",
+   "kind": "pm",
+   "label": "盘中刷新 10:54 ET",
+   "sort_key": "10:54",
+   "generated_at": "10:54 ET",
+   "data_source": "tws_local",
+   "refresh_status": "placeholder",
+   "placeholder_hint": true,
+   "note": "==============================================================================\nQQQ 0DTE 方案 — 美东交易日 2026-12-01（周二）· **09:53 ET 盘中刷新档（final）**\n\n【本轮口径】按 config/midday_prompt.md（2026-10-01 重构版）执行：**从零独立推导剩余时段最优方案**，\n不是对早盘方案做维持/修正处置。步骤 A（独立扫盘 + 摆动位清单量化）与步骤 B（从零推导）均已执行 ——\n但两者**输入端为零**：spot / 0DTE 实报链 / IV 三项全缺 ⇒ A.d 的「≥3 支撑 + ≥3 阻力」**无法产出**，\n按硬性红线「无数据字段标注降级，禁止用估算值冒充实报」**拒绝编造任何价位**。\n\n第1行｜数据获取时间 / 数据源：09:53:02–09:54:30 ET 实测；data_source = tws_local（降级通道）；**行情零取回**。\n本轮**新证据（相对 08:55 盘前档）**：人工修复已在 09:21 ET 真实发生一次，且**失败了**——\n① 网关已从 10.50 **升级到 10.53**、/Users/lps/kimi/ibc/start-gateway.sh 于 22:21 CST 被改写过；\n② IBC 于 22:21:22 CST（=09:21:22 ET）登录：22:21:29 死在与盘前**逐字相同**的一条路径上 ——\nlauncher.log「Cannot write to socket hdc1.ibllc.com:4001 (SSL) … javax.net.ssl.SSLHandshakeException:\nRemote host terminated the handshake」→「Connection is already closed. Terminating launcher login thread」；\n③ 22:22:33 CST IBC 收 SIGTERM → logs/ibc-3.24.2_GATEWAY-10.53_Tuesday.txt 末行「Gateway finished」；\n④ 因此 09:53 ET 仍无 7497 监听（本轮 lsof + nc 双向确认），watcher 仍在 errno 61 重连循环。\n⇒ **升级版本与重启都没有触到根因**：jts.ini 里 HttpProxyHost=127.0.0.1 / HttpProxyPort=7897 原封不动\n（/Users/lps/kimi/ibc/gw-settings/jts.ini 第 32/34 行，本轮实读）。\n第2行｜期权墙摘要：**无墙数据**。data/option_wall_latest.json 仍停在 Nov 25 04:03 CST（ET 11/24 15:03，\n11/24 到期链，spot 634.54 / P-C 1.19），md5 410770b82669899a11d2a1be0b4dc180、mtime 均未变\n⇒ 已过期 4 个交易日；本轮扫描在 TCP 连接阶段即失败（errno 61），不可复用为今日墙锚点。\n第3行｜剩余时段事件：**10:00 ET 双发中冲击** ISM 制造业 PMI（fcst 55.0 / prev 55.5）+ JOLTS（fcst 7.44M /\nprev 7.52M），另有 10:10 Low、10:15 Low —— 均在本轮刷新后 5–20 分钟内。非 FOMC 日、非四巫日、非半日市。\n\n【结论】**今日收工（不再布点）**。① 无 spot ⇒ 无法定义现价位置/缺口方向/当日振幅，规则①-b 的\n「|触发位−现价| ≤ 当日振幅/3」**无可比对象**；② 无 0DTE 实报链 ⇒ 无合法整数行权价（红线：禁止「现价±N点」推算）；\n③ 无 IV ⇒ 无法算剩余时间 1σ，target 无法与剩余空间匹配。三者同时缺失 ⇒ A–D **零可用形态**。\n⚠️ 本档**没有**用 11/25 的 611.29 当今日 spot、**没有**沿用任何早盘旧点位、**没有**把工具故障写成「无事件」、\n**没有**用 thinkorswim / 第三方网页报价顶替 IBKR 行情（混源即造假）。\n==============================================================================",
+   "market": {
+    "spot": "降级模式无此数据",
+    "rth_open": "降级模式无此数据",
+    "rth_high": "降级模式无此数据",
+    "rth_low": "降级模式无此数据",
+    "prev_close": "降级模式无此数据",
+    "gap": "降级模式无此数据（无 spot 即无缺口方向）",
+    "volume": "降级模式无此数据",
+    "vwap": "降级模式无此数据",
+    "vwap_position": "降级模式无此数据",
+    "intraday_range": "降级模式无此数据（规则①-b 的分母缺失）",
+    "regime": "无法判定（无 K 线；system.range_day 判据需 range_pct 与 vwap_cross_min 两个输入）",
+    "sigma_1_remaining": "降级模式无此数据（无 IV、无 spot，拒绝用旧值套假想价）",
+    "atm_straddle": "降级模式无此数据",
+    "daily_iv_pct": "降级模式无此数据",
+    "nq_futures": "降级模式无此数据",
+    "hv": "降级模式无此数据",
+    "iv_percentile": "降级模式无此数据",
+    "greeks": "降级模式无此数据",
+    "put_call_ratio": "降级模式无此数据",
+    "option_wall": "无墙数据",
+    "option_wall_note": "data/option_wall_latest.json = 11/24 到期链（spot 634.54、P-C 1.19、call 2,227,387 / put 2,642,744、top3 墙 640C 325,493 · 635P 278,660 · 638P 221,415），已过期 4 个交易日；本轮 md5 410770b82669899a11d2a1be0b4dc180 与 mtime Nov 25 04:03 均未变，扫描 errno 61 ⇒ 不可用。",
+    "data_quality": "no_data"
+   },
+   "regime_day": null,
+   "scenarios": [
+    {
+     "name": "A-右侧突破买入",
+     "rationale": "【从零推导的执行结果：无输入可推，故留空】\n① A 需要：今日阻力簇（步骤 A.d）+ 该阻力之上的整数 0DTE call 档 + 按触发位算的单腿 debit。\n   本轮 09:53 三者同缺：无现价 ⇒ 阻力簇无从聚类；无链 ⇒ 无整数档可逐条核对；无 IV ⇒ 无定价。\n② 唯一能\"凑出\"行权价的路径是「现价 ± 若干点」——正是 2026-10-02 让 watcher 抛\n   ValueError: can't be hashed、系统停摆 32 分钟的写法，属红线，本轮拒绝。\n③ 规则⑦「震荡市不得禁用突破型 A/B」不适用：它约束的是\"有数据、仅市况不利\"时由 G5b 机械闸门处置；\n   今日是方案层无数据，G5b 连处置对象都没有。禁用理由是「输入不存在」，不是「算不出」。\n",
+     "pattern": "A",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "连续2根1分钟K线收盘价站上 trigger_level",
+     "structure": "single_call",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "trend"
+    },
+    {
+     "name": "B-右侧跌破追空",
+     "rationale": "【从零推导的执行结果：无输入可推，故留空】\nB 比 A 多一个死结：判据要求「量能放大」，而量能基准 = 前 30 根 RTH 1 分钟量中位，今日分钟线为零\n⇒ 连触发条件都无法定义。另：11/25 收 611 附近、11/26 休市、11/27 半日市、11/28–11/30 无数据，\n今日开盘缺口方向未知，正是\"无数据日绝不布点\"最该被遵守的情形。\n",
+     "pattern": "B",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "连续2根1分钟K线收盘价跌破 trigger_level 且量能放大",
+     "structure": "single_put",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "trend"
+    },
+    {
+     "name": "C-左侧回踩确认买入",
+     "rationale": "【从零推导的执行结果：无输入可推，故留空】\nC 的口径要求把 trigger_level×1.0010（最坏追价点）代入重算单腿 debit 并落在 100–240 内\n（9/29 C4 教训：按触发位定价 148、实际成交 195、9 分钟后止损 −57）。\n今日无 trigger_level、无实报链 ⇒ 该口径无对象可施加；单腿 1 张已达最小单位，无数据即禁用，未用价差替代（单腿口径硬约束）。\n",
+     "pattern": "C",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "价格跌破 trigger_level 后1分钟K线收盘重新站上",
+     "structure": "single_call",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "any"
+    },
+    {
+     "name": "D-假突破反手做空",
+     "rationale": "【从零推导的执行结果：无输入可推，故留空】\nD 依赖「先突破、再于 15 分钟内跌回」的时间序列，且需与 A 共用同一阻力锚点；今日无 bar、无锚点 ⇒ 前提不成立。\n另：无数据日更不该人为制造 A/D 双向绞肉风险。\n",
+     "pattern": "D",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "价格收盘突破 trigger_level 后15分钟内1分钟K线收盘跌回下方",
+     "structure": "single_put",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "any"
+    },
+    {
+     "name": "E-横盘观望",
+     "rationale": "【不交易 · 剩余全时段】本档唯一正确动作：今日收工。\n数据通路自 11/25 起中断；今日 09:21 ET 的人工修复（升级 Gateway 10.53 + 重启）**未改 jts.ini 代理配置**\n⇒ 09:21:29 ET 复现同一条 SSL 握手失败 ⇒ 09:22:33 退出 ⇒ 09:53 仍无 7497。\nE 的 enabled: true 只表达\"立场有效\"，watcher 只认 pattern A–D，E 不产生任何下单路径。\n若今日盘中有通路恢复，必须**重跑一份从零推导的盘中档**（新 spot / 新链 / 新 IV / 重算 1σ 与四形态），\n不得把本档的任何 null 或 11/25 旧值当起点。\n",
+     "pattern": "E",
+     "enabled": true,
+     "trigger_level": null,
+     "trigger_rule": null,
+     "structure": null,
+     "legs": null,
+     "max_debit": null,
+     "target_zone": null,
+     "target": null,
+     "invalid_level": null,
+     "regime": null
+    }
+   ],
+   "enabled_count": 1,
+   "placeholder": true
   }
  ],
  "order_events": [],
