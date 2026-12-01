@@ -792,15 +792,15 @@
    "enabled_count": 0
   },
   {
-   "file": "daily_20261201_1553_87ead766bc_pm",
+   "file": "daily_20261201_1553_c69c72ffe1_pm",
    "kind": "pm",
    "label": "盘中刷新 15:53 ET",
    "sort_key": "15:53",
    "generated_at": "15:53 ET",
    "data_source": "tws_local",
-   "refresh_status": "placeholder",
-   "placeholder_hint": true,
-   "note": "==============================================================================\nQQQ 0DTE 方案 — 美东交易日 2026-12-01（周二）· **14:53 ET 盘中刷新档（final，本日第 6 次刷新）**\n\n【本轮口径】按 config/midday_prompt.md（2026-10-01 重构版）执行：**从零独立推导剩余时段最优方案**。\n步骤 A（独立扫盘 + A.d 摆动位清单量化）与步骤 B（从零推导）**均已执行**，但输入端为零：\nspot / 今日 0DTE 实报链 / IV 三项全缺 ⇒ A.d 的「≥3 支撑 + 3 阻力」无法产出。\n按红线「无数据字段标注降级，禁止用估算值冒充实报」**拒绝编造任何价位**。\n\n第1行｜数据获取时间 / 数据源：14:53:02–14:56 ET 实测；data_source = tws_local（降级通道）；**行情零取回**\n（连续第 6 个交易日：11/25 10:51:46 ET 之后无有效会话）。\n本轮三条只读通道**全部实跑、全部失败**（同一端口同一 errno 61）：\n· tools/tws_snapshot.py（clientId 7）→ {\"ok\": false, \"error\": \"TWS 连接失败: [Errno 61] …('127.0.0.1', 7497)\"}\n· tools/pm_analysis.py --levels 620 625 630 635 --strikes 620 625 630 635（clientId 8）→ ConnectionRefusedError(61, 7497)\n· tools/option_wall_scan.py → ConnectionRefusedError(61, 7497)\n端口层：nc -z -G 2 探针 7497/4001 → **两者均 CLOSED**；ps 无 IBGateway/IBC/jts 进程\n（唯一 java 是 thinkorswim 76581，与本链路无关）；launchctl 只剩 com.qqq.watcher(40748) /\ndashboard-export / dashboard-local，**com.qqq.gateway 不在列**（launchctl print 直接返回 Bad request）。\n**新增本档关键证据**：logs/spot_5s_20261201.csv 全量 **248 行、spot 与 vwap 列全为空**，\n最后一行 14:53:12 ⇒ 采集器活着、时钟在走，但价格通道整日零字节。\nlogs/20261201.jsonl 全量 2801 条：reconnect 2476 / notification_sent 272 / event=error 41 /\nconfig_reload 11 / wake_late 1 / order_fill 0 / gate_result 0 / **spot 非空 0 条**（末条 14:53:27 仍 errno 61）。\n\n第2行｜本轮不重复第 7 次盲试的理由（延续 13:53 档结论，未推翻）：\n根因已在 13:53 档钉成同分钟双路对照（直连 hdc1.ibllc.com:4001 → Verify 0(ok)；\n经 127.0.0.1:7897 → http_code=000）⇒ 唯一变量是「Java 继承系统代理」。修复必须人工：\n① 系统代理给 *.ibllc.com 加直连例外；② 可见 GUI 下完成网关登录。\n本档距 15:30 强平仅 **约 36 分钟**，即便此刻通道恢复，0DTE 午后 theta 与建仓—验证窗口\n都不足以支撑一套「从零推导 + 触发 + 持有」的完整链路 ⇒ 强行布点等于制造不可成交形态。\n\n第0行｜⚠️ 未满足项显式披露（不粉饰）：硬性要求 #1（A.d ≥3 支撑 + ≥3 阻力）与 #2（规则①-b\n至少一个 enabled 形态可达）**客观无法满足**，因现价/分钟线/实报链三者俱缺；\n按 prompt 第 68 行「脚本也连不上 TWS ⇒ A–D 全部 enabled: false 并照常写出配置文件」执行，\n并按硬性要求 #7 明确输出「今日收工」，不以不可成交形态凑数。\n==============================================================================",
+   "refresh_status": "final",
+   "placeholder_hint": false,
+   "note": "==============================================================================\nQQQ 0DTE 方案 — 美东交易日 2026-12-01（周二）· 15:53 ET 盘中刷新档（final，本日第 7 次刷新，收盘前最后一档）\n\n【本轮口径】按 config/midday_prompt.md（2026-10-01 重构版）：从零独立推导剩余时段最优方案。\n步骤 A/B 均执行，但输入端为零：spot / 今日 0DTE 实报链 / IV 三项全缺 ⇒ A.d 的「≥3 支撑 + 3 阻力」无法产出。\n红线优先：无数据字段一律标注降级，禁止用估算值或过期缓存冒充实报。\n\n第1行｜数据获取时间 / 数据源：2026-12-01 15:53:0x–15:55 ET 实测；data_source = tws_local（降级通道）；行情零取回\n（连续第 6 个交易日无有效会话，上一条真实 tick = 11/25 10:51:46 ET）。\n三条只读通道本轮全部实跑、全部失败（同一端口同一 errno 61）：\n· tws_snapshot.py（clientId 7）     → {\"ok\": false, \"… [Errno 61] ('127.0.0.1', 7497)\"}\n· pm_analysis.py --levels/--strikes（clientId 8）→ ConnectionRefusedError(61, 7497)\n· option_wall_scan.py               → ConnectionRefusedError(61, 7497)\n端口：nc -z -G 2 127.0.0.1 7497 → CLOSED；ps 无 IBGateway/IBC/jts 进程。\nlaunchctl：仅 com.qqq.watcher(40748)/dashboard-export/dashboard-local；com.qqq.gateway 仍未加载（print → Bad request）。\n\n第2行｜本档新增证据（与 14:53 档不同的那一条）：网关**被真实拉起过、但登录没走完**。\n/Users/lps/kimi/ibc/logs/ibc-3.24.2_GATEWAY-10.53_Wednesday.txt（本机 CST 02:00→02:06 = ET 13:00→13:06）：\nLogin attempt 1 (02:00:19) → Login attempt 2 (02:04:47) → \"autorestart file not found:\nfull authentication will be required\" → launchd.out.log 末段 \"IBC terminated by SIGTERM\" /\n\"GATEWAY 10.53 has finished\"。⇒ 结论升级：不是\"没拉起\"，而是\"拉起后登录未完成即退出\"，必须人工全量认证。\n\n第0行｜⚠️ 未满足项显式披露（不粉饰）：硬性要求 #1（A.d ≥3 支撑 + 3 阻力）与 #2（规则①-b 至少一个可达形态）\n客观无法满足 —— 现价/分钟线/实报链三者俱缺，①-b 的分母（当日振幅）都无定义。\n按 prompt「脚本连不上 TWS ⇒ A–D 全部 enabled: false 并照常写出配置文件」执行；\n且此刻已过 15:30 强平（entry_window 9:30–15:30 关闭，watcher 态 DONE_TODAY）⇒ 按硬性要求 #7 明确「今日收工」。\n==============================================================================",
    "market": {
     "spot": "降级模式无此数据",
     "rth_open": "降级模式无此数据",
@@ -824,14 +824,14 @@
     "option_wall": "无墙数据",
     "option_wall_note": "本轮 option_wall_scan.py 实跑 → ConnectionRefusedError(61, 7497)；data/option_wall_latest.json 仍为 11/24 到期链（mtime 11/25 04:03），已过期 5 个交易日，未复用为今日锚点。",
     "data_quality": "no_data",
-    "fetched_at": "2026-12-01 14:53:02–14:56 ET",
+    "fetched_at": "2026-12-01 15:53:02–15:55 ET",
     "1sigma_note": "**无法计算，且拒绝给估算值**。1σ = 剩余时间比例 × 日度 IV × spot × 常数：今日 spot 缺、链缺、IV 缺， 三项全无 ⇒ 任何数字都是编造。规则①-b 的\"或 ≤ 剩余 1σ\"替代判据因此同样无定义域。"
    },
    "regime_day": null,
    "scenarios": [
     {
      "name": "A-右侧突破买入",
-     "rationale": "【步骤 B 从零独立推导：输入为零，故留空（非沿用上一版）】\n① 输入链条：今日阻力簇（A.d）→ 阻力之上整数 0DTE call 档 → 按 trigger×1.0025 定价。\n   本轮四环全断：无现价 ⇒ 阻力簇无法聚类；无链 ⇒ 无整数档可逐条核对（规则⑥ 红线）；\n   无 IV ⇒ 无法定价；无振幅 ⇒ 连规则①-b 的可达性分母都没有。\n② 唯一能\"凑出\"行权价的路径是「现价 ± 若干点」，正是 2026-10-02 让 watcher 抛\n   ValueError: can't be hashed、系统停摆 32 分钟的写法 ⇒ 属红线，本轮拒绝。\n③ 规则⑦（震荡市不得禁用突破型 A/B）不适用：该条约束\"有数据、仅市况不利\"的情形，\n   由 G5b 机械闸门处置；今日是方案层无数据，闸门连处置对象都没有。\n④ 14:53 档新增：距 15:30 强平仅约 36 分钟，A 类需\"突破 + 2 连收盘确认 + 追价\"，\n   即使此刻链路恢复也已无执行窗口 ⇒ 禁用依据由\"无数据\"叠加\"时间窗不足\"双重锁死。\n",
+     "rationale": "【步骤 B 从零独立推导：输入为零，故留空（非沿用上一版）】\n① 输入链条：今日阻力簇（A.d）→ 阻力之上整数 0DTE call 档 → 按 trigger×1.0025 定价。\n   本轮四环全断：无现价 ⇒ 阻力簇无法聚类；无链 ⇒ 无整数档可逐条核对（规则⑥ 红线）；\n   无 IV ⇒ 无法定价；无振幅 ⇒ 连规则①-b 的可达性分母都没有。\n② 唯一能\"凑出\"行权价的路径是「现价 ± 若干点」，正是 2026-10-02 让 watcher 抛\n   ValueError: can't be hashed、系统停摆 32 分钟的写法 ⇒ 属红线，本轮拒绝。\n③ 规则⑦（震荡市不得禁用突破型 A/B）不适用：该条约束\"有数据、仅市况不利\"的情形，\n   由 G5b 机械闸门处置；今日是方案层无数据，闸门连处置对象都没有。\n④ 15:53 档：已过 15:30 强平与开仓窗口（DONE_TODAY），A 类需\"突破 + 2 连收盘确认 + 追价\"，\n   即使此刻链路恢复也已无执行窗口 ⇒ 禁用依据由\"无数据\"叠加\"时间窗不足\"双重锁死。\n",
      "pattern": "A",
      "enabled": false,
      "trigger_level": null,
@@ -848,7 +848,7 @@
     },
     {
      "name": "B-右侧跌破追空",
-     "rationale": "【步骤 B 从零独立推导：输入为零，故留空】\nB 额外死结：判据要求「量能放大」，而量能基准 = 前 30 根 RTH 1 分钟量中位；今日分钟线 0 条\n⇒ 触发条件本身无法定义。14:53 复测（三通道实跑）未改变该结论：仍 errno 61，无任何新 tick。\n",
+     "rationale": "【步骤 B 从零独立推导：输入为零，故留空】\nB 额外死结：判据要求「量能放大」，而量能基准 = 前 30 根 RTH 1 分钟量中位；今日分钟线 0 条\n⇒ 触发条件本身无法定义。15:53 复测（三通道实跑）未改变该结论：仍 errno 61，无任何新 tick。\n",
      "pattern": "B",
      "enabled": false,
      "trigger_level": null,
@@ -898,8 +898,7 @@
      "regime": "any"
     }
    ],
-   "enabled_count": 0,
-   "placeholder": true
+   "enabled_count": 0
   }
  ],
  "order_events": [],
