@@ -1,18 +1,18 @@
 {
- "generated_at_et": "2026-12-01 12:46:15 ET",
- "generated_at_bj": "2026-12-02 01:46:15",
+ "generated_at_et": "2026-12-01 12:48:21 ET",
+ "generated_at_bj": "2026-12-02 01:48:21",
  "watcher": {
   "alive": true,
   "pid": 40748,
-  "uptime": "03-20:16:05",
+  "uptime": "03-20:18:11",
   "command": "/Users/lps/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/.venv/bin/python3 -u watcher.py",
-  "last_event_age_s": 10,
+  "last_event_age_s": 3,
   "last_event": {
-   "ts": "2026-12-01T12:46:05.592750-05:00",
+   "ts": "2026-12-01T12:48:18.810969-05:00",
    "event": "reconnect",
    "state": "IDLE",
    "spot": null,
-   "attempt": 4,
+   "attempt": 2,
    "error": "[Errno 61] Connect call failed ('127.0.0.1', 7497)"
   }
  },
