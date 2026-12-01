@@ -1,19 +1,19 @@
 {
- "generated_at_et": "2026-12-01 09:24:25 ET",
- "generated_at_bj": "2026-12-01 22:24:25",
+ "generated_at_et": "2026-12-01 09:26:32 ET",
+ "generated_at_bj": "2026-12-01 22:26:32",
  "watcher": {
   "alive": true,
   "pid": 40748,
-  "uptime": "03-16:54:15",
+  "uptime": "03-16:56:22",
   "command": "/Users/lps/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/.venv/bin/python3 -u watcher.py",
-  "last_event_age_s": 19,
+  "last_event_age_s": 0,
   "last_event": {
-   "ts": "2026-12-01T09:24:05.835444-05:00",
-   "event": "error",
+   "ts": "2026-12-01T09:26:32.275922-05:00",
+   "event": "notification_sent",
    "state": "-",
    "spot": null,
-   "type": "ConnectionRefusedError",
-   "detail": "连接失败: [Errno 61] Connect call failed ('127.0.0.1', 7497)"
+   "level": "alert",
+   "summary": "盘中方案刷新后无可交易形态（全部禁用），今日仅监控"
   }
  },
  "gateway": {
@@ -29,5 +29,5 @@
   "15:30"
  ],
  "last_spot": null,
- "git_head": "962a79a3"
+ "git_head": "1b2fb2f3"
 }
