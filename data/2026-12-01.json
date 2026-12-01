@@ -464,6 +464,115 @@
     }
    ],
    "enabled_count": 0
+  },
+  {
+   "file": "daily_20261201_1253_fd5c65ac52_pm",
+   "kind": "pm",
+   "label": "盘中刷新 12:53 ET",
+   "sort_key": "12:53",
+   "generated_at": "12:53 ET",
+   "data_source": "tws_local",
+   "refresh_status": "placeholder",
+   "placeholder_hint": true,
+   "note": "==============================================================================\nQQQ 0DTE 方案 — 美东交易日 2026-12-01（周二）· **11:53 ET 盘中刷新档（final，本日第 3 次刷新）**\n\n【本轮口径】按 config/midday_prompt.md（2026-10-01 重构版）执行：**从零独立推导剩余时段最优方案**。\n步骤 A（独立扫盘 + A.d 摆动位清单量化）与步骤 B（从零推导）**均已执行**，但输入端为零：\nspot / 今日 0DTE 实报链 / IV 三项全缺 ⇒ A.d 的「≥3 支撑 + 3 阻力」无法产出。\n按红线「无数据字段标注降级，禁止用估算值冒充实报」**拒绝编造任何价位**。\n\n第1行｜数据获取时间 / 数据源：11:53:02–11:56 ET 实测；data_source = tws_local（降级通道）；**行情零取回**\n（连续第 6 个交易日：11/25 10:51:46 ET 最后一个真实 tick 之后无有效会话）。\n本赛季三条只读通道**全部实跑、全部失败**：\n· tools/tws_snapshot.py（clientId 7）→ {\"ok\": false, \"error\": \"…[Errno 61] Connect call failed (127.0.0.1, 7497)\"}\n· tools/pm_analysis.py --levels 700 705 --strikes 700 705（clientId 8）→ ConnectionRefusedError(61, 7497)\n· tools/option_wall_scan.py → ConnectionRefusedError(61, 7497)（data/option_wall_latest.json md5 未变，未被写坏）\n端口层：nc 探针 7497/7496/4001/4002 **全部 closed**；进程层：ps 无网关 java 进程；\nlaunchctl 仅 dashboard-export / watcher(40748) / dashboard-local(52311)，**com.qqq.gateway 未加载**；\ndata/ 下无任何 20261201 行情文件（无 spot csv、无 bars、无链快照）。\nlogs/20261201.jsonl 09:05:00→11:53:40 共 1295 条：reconnect **1120** / notification_sent 127 /\nerror 41（全部同一句 Errno 61）/ config_reload 6 / wake_late 1，**非空 spot = 0 条**。\n\n第2行｜**本轮新证据（相对 09:53 / 10:53 两档的增量，且为两条独立探针互证）**：\n① 直连 TLS **仍然通**：本轮（11:55 ET）用 python ssl 直连 hdc1.ibllc.com:4001(103.38.91.3)\n→ TLSv1.2 握手成功 / ECDHE-RSA-AES256-GCM-SHA384；ndc1.ibllc.com:4001(64.190.197.40) 同样成功；\nhdc1:4002 → ConnectionRefused（该口本就不开，非故障）。\n② **决定性对照探针（本轮首次以 curl 双向对照复现根因）**：\n· 经代理 127.0.0.1:7897 打 https://hdc1.ibllc.com:4001/ → **SSL_ERROR_SYSCALL，000，0.163s**；\n· 同一目标**直连**（--resolve 103.38.91.3）→ **curl(52) Empty reply，1.250s**（= TLS 握手已过，\n只是该端口不说 HTTP）⇒ 断点被精确夹在「代理这一跳」，而非网络可达性、非 IB 封端口。\n· 代理本身健康：经 7897 取 https://www.interactivebrokers.com/ → **HTTP 200，1.488s**\n⇒ 不是\"代理挂了\"，是\"代理搞不定 4001 的 TLS\"（与 Java 侧\n\"Remote host terminated the handshake\" 完全同构）。\n③ **无人自愈**：~/kimi/ibc/gw-settings/launcher.log 最后一条仍是 2026-12-01 22:21:31 CST\n（= 10:21:31 ET）→ 自 10:21 起 **93 分钟无任何网关启动尝试**；gw-settings/jts.ini mtime 仍为 22:21，\n第 32 行 HttpProxyHost=127.0.0.1 / 第 34 行 HttpProxyPort=7897 **仍在**（本轮 grep 实读）。\n④ 断链持续性：reconnect 由 10:53 的 672 → 11:53 的 **1120**（+448/60min），spot 仍为 0 ⇒ 不是抖动。\n\n第3行｜期权墙摘要：**无墙数据**。data/option_wall_latest.json 仍是 11/24 到期链（ET 11/24 15:03，\nspot 634.54 / P-C 1.19），md5 410770b8… 与本轮扫描前后一致（未被写坏），已过期 4 个交易日，\n本轮扫描在 TCP 阶段即失败，未复用为今日锚点。\n\n第4行｜剩余时段事件：**无中/高冲击事件**（两条权威源本轮实取）：\n· ff_calendar_thisweek.json（HTTP 200，0.768s，107 条 / USD 23 条）：今日 USD 事件全部 ≤10:15 ET ——\n09:45 终值制造业 PMI(Low)、10:00 ISM 制造业(Med)+JOLTS(Med)+建造支出(Low)+Bowman 讲话(Low)+ISM 物价(Low)、\n10:02 RCM/TIPP(Low)、10:15 汽车销量(Low)；**11:53 之后至 16:00 收盘为空**，下一条 16:30 API 已在收盘后。\n· federalreserve.gov/monetarypolicy/fomccalendars.htm（HTTP 200，0.647s）：2026 决议日\n01/27-28、03/17-18、04/28-29、06/16-17、07/28-29、09/15-16、10/27-28、**12/08-09**（下次）\n⇒ 今日非 FOMC 日，无 14:00 声明 / 14:30 发布会风险。\n\n【结论：今日收工（本日第 3 档，口径不变但依据更硬）】\n不是「维持」，也不是「本轮没调整」—— 是**本日已无合规方案可布**：\n① 定价链全断：无 spot / 无今日 0DTE 实报链 / 无 IV ⇒ 行权价不能取（规则⑥ 要求逐条核对实报链）、\nexpected_debit 不能算（规则⑥-c 必填）、target 不能与剩余 1σ 匹配（步骤 B 硬要求）。\n② 规则①-b（可交易性）**无定义域**：它要求「至少一个 enabled 形态的触发位距现价 ≤ 当日振幅/3」，\n而现价、振幅、触发位三者同时缺失 ⇒ 构造任何 enabled 形态都等于编造。\n③ 时间窗：距 15:30 ET 强平仅剩约 3h35m，而故障在网关登录链路且**93 分钟无人处理**（第2行③）\n⇒ 继续按小时等 = 按小时自证一次「还是没数据」。\n④ 风险预算侧**不是收工原因**：G2 余额仍为全额 240（今日 0 成交），收工纯粹因无定价输入。\n⚠️ 口径冲突明示：自动化指令第 2 条要求「禁止以全部禁用收尾」，而 midday_prompt「数据获取」段规定\n「若脚本连不上 TWS：写明失败原因，当日 A–D 全部 enabled: false 并照常写出配置文件」。\n零数据下唯一不违反「禁止编造行情」的选择是后者 ⇒ 全禁用 + 显式「今日收工」，未用任何估算/第三方报价填充。\n==============================================================================",
+   "market": {
+    "spot": "降级模式无此数据",
+    "rth_open": "降级模式无此数据",
+    "rth_high": "降级模式无此数据",
+    "rth_low": "降级模式无此数据",
+    "prev_close": "降级模式无此数据",
+    "gap": "降级模式无此数据（无 spot 即无缺口方向）",
+    "volume": "降级模式无此数据",
+    "vwap": "降级模式无此数据",
+    "vwap_position": "降级模式无此数据",
+    "intraday_range": "降级模式无此数据（规则①-b 的分母缺失 ⇒ 整条可交易性判据无定义域）",
+    "regime": "无法判定（无 K 线；system.range_day 判据需 range_pct 与 vwap_cross_min 两个输入）",
+    "atm_straddle": "降级模式无此数据",
+    "daily_iv_pct": "降级模式无此数据",
+    "sigma_1_remaining": "降级模式无此数据（无 IV、无 spot、无合法行权价 ⇒ 剩余 1σ 三项输入全缺）",
+    "nq_futures": "降级模式无此数据",
+    "hv": "降级模式无此数据",
+    "iv_percentile": "降级模式无此数据",
+    "greeks": "降级模式无此数据",
+    "put_call_ratio": "降级模式无此数据",
+    "option_wall": "无墙数据",
+    "option_wall_note": "data/option_wall_latest.json = 11/24 到期链（spot 634.54、P-C 1.19），md5 410770b82669899a11d2a1be0b4dc180 在本轮扫描前后一致（未被写坏），已过期 4 个交易日；本轮扫描连不上 7497，未复用为今日锚点。",
+    "data_quality": "no_data",
+    "1sigma_note": "**无法计算，且拒绝给估算值**。1σ = 剩余时间比例 × 日度 IV × spot × 常数：今日 spot 缺、链缺、 IV 不可反解，三项输入全无。用 11/25 的旧 IV 乘假想 spot 属「以估算值冒充实报」，明文禁止。"
+   },
+   "regime_day": null,
+   "scenarios": [
+    {
+     "name": "A-右侧突破买入",
+     "rationale": "【步骤 B 从零独立推导：无输入可推，故留空（不是沿用上一版）】\n① A 的输入链条：今日阻力簇（步骤 A.d）→ 阻力之上整数 0DTE call 档 → 按 trigger×1.0025 定价。\n   本轮四环全断：无现价 ⇒ 阻力簇无法聚类；无链 ⇒ 无整数档可逐条核对（规则⑥ 红线）；\n   无 IV ⇒ 无定价；无振幅 ⇒ 连规则①-b 的可达性分母都没有。\n② 唯一能\"凑出\"行权价的路径是「现价 ± 若干点」——正是 2026-10-02 让 watcher 抛\n   ValueError: can't be hashed、系统停摆 32 分钟的写法，属红线，本轮拒绝。\n③ 规则⑦「震荡市不得禁用突破型 A/B」不适用：它约束的是\"有数据、仅市况不利\"时由 G5b 机械闸门处置；\n   今日是方案层无数据，G5b 连处置对象都没有。\n④ 与 10:53 档的差异：禁用理由同源，但依据从\"108 分钟 672 次重连\"升级为\"168 分钟 1120 次重连 + 93 分钟无人重启网关\"。\n",
+     "pattern": "A",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "连续2根1分钟K线收盘价站上 trigger_level",
+     "structure": "single_call",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "trend"
+    },
+    {
+     "name": "B-右侧跌破追空",
+     "rationale": "【步骤 B 从零独立推导：无输入可推，故留空】\nB 比 A 多一个死结：判据要求「量能放大」，而量能基准 = 前 30 根 RTH 1 分钟量中位；今日分钟线零条\n⇒ 触发条件本身无法定义。另：11/25 收 611 附近之后 11/26 休市、11/27 半日市、11/28–11/30 无数据，\n今日开盘缺口方向完全未知 —— 这正是\"无数据日绝不布点\"最该被遵守的情形。\n",
+     "pattern": "B",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "连续2根1分钟K线收盘价跌破 trigger_level 且量能放大",
+     "structure": "single_put",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "trend"
+    },
+    {
+     "name": "C-左侧回踩确认买入",
+     "rationale": "【步骤 B 从零独立推导：无输入可推，故留空】\nC 的口径要求把 trigger_level×1.0010（最坏追价点）代入重算单腿 debit 并落在 100–240 内\n（9/29 C4 教训：按触发位定价 148、实际成交 195、9 分钟后止损 −57）。\n今日无 trigger_level、无实报链 ⇒ 该口径无对象可施加；单腿 1 张已达最小单位，无数据即禁用，\n未用价差替代（单腿口径硬约束）。\n",
+     "pattern": "C",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "价格跌破 trigger_level 后1分钟K线收盘重新站上",
+     "structure": "single_call",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "any"
+    },
+    {
+     "name": "D-假突破反手做空",
+     "rationale": "【步骤 B 从零独立推导：无输入可推，故留空】\nD 需要「突破 bar 的时间戳 + 其后 15 分钟内是否跌回」的完整序列，今日 bar 序列为空\n⇒ 连\"假突破\"的判定窗口都无法建立。D 的爆量例外（watcher 自动拒绝武装）同样需要实时量能，\n本档无数据，watcher 侧亦无从判定。\n",
+     "pattern": "D",
+     "enabled": false,
+     "trigger_level": null,
+     "trigger_rule": "价格收盘突破 trigger_level 后15分钟内1分钟K线收盘跌回下方",
+     "structure": "single_put",
+     "legs": {
+      "long": null
+     },
+     "max_debit": 240,
+     "target_zone": [],
+     "target": null,
+     "invalid_level": null,
+     "regime": "any"
+    }
+   ],
+   "enabled_count": 0,
+   "placeholder": true
   }
  ],
  "order_events": [],
