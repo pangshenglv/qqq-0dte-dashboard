@@ -293,7 +293,13 @@
    "snapshots": 8,
    "orders": 0,
    "realized_pnl": 0
+  },
+  {
+   "date": "2026-12-01",
+   "snapshots": 0,
+   "orders": 0,
+   "realized_pnl": 0
   }
  ],
- "updated": "2026-11-30 23:53:49 ET"
+ "updated": "2026-12-01 00:04:06 ET"
 }
