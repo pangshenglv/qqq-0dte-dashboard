@@ -1,19 +1,20 @@
 {
- "generated_at_et": "2026-12-02 12:47:23 ET",
- "generated_at_bj": "2026-12-03 01:47:23",
+ "generated_at_et": "2026-12-02 12:49:33 ET",
+ "generated_at_bj": "2026-12-03 01:49:33",
  "watcher": {
   "alive": true,
   "pid": 43615,
-  "uptime": "04:27",
+  "uptime": "06:37",
   "command": "/Users/lps/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/.venv/bin/python3 -u watcher.py",
-  "last_event_age_s": 237,
+  "last_event_age_s": 87,
   "last_event": {
-   "ts": "2026-12-02T12:43:25.933148-05:00",
-   "event": "notification_sent",
-   "state": "-",
-   "spot": null,
-   "level": "alert",
-   "summary": "⚠️ debit 超上限形态：A exp$207→上限需$259>全局$240；B exp$203→上限需$254>全局$240；D exp$198→上限需$2"
+   "ts": "2026-12-02T12:48:06.268317-05:00",
+   "event": "bar_duplicate_dropped",
+   "state": "IDLE",
+   "spot": 668.21,
+   "minute": "12:47",
+   "dropped": 1,
+   "note": "同分钟重复闭合，幂等丢弃（10分钟汇总）"
   }
  },
  "gateway": {
@@ -30,5 +31,5 @@
   "15:30"
  ],
  "last_spot": 667.25,
- "git_head": "8e7f238b"
+ "git_head": "e4088854"
 }
