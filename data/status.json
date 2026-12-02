@@ -1,19 +1,19 @@
 {
- "generated_at_et": "2026-12-02 12:43:10 ET",
- "generated_at_bj": "2026-12-03 01:43:10",
+ "generated_at_et": "2026-12-02 12:45:16 ET",
+ "generated_at_bj": "2026-12-03 01:45:16",
  "watcher": {
   "alive": true,
   "pid": 43615,
-  "uptime": "00:14",
+  "uptime": "02:20",
   "command": "/Users/lps/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/.venv/bin/python3 -u watcher.py",
-  "last_event_age_s": 3,
+  "last_event_age_s": 110,
   "last_event": {
-   "ts": "2026-12-02T12:43:06.751264-05:00",
+   "ts": "2026-12-02T12:43:25.933148-05:00",
    "event": "notification_sent",
    "state": "-",
    "spot": null,
-   "level": "info",
-   "summary": "watcher 进入交易时段（paper_auto），监控 4 个形态"
+   "level": "alert",
+   "summary": "⚠️ debit 超上限形态：A exp$207→上限需$259>全局$240；B exp$203→上限需$254>全局$240；D exp$198→上限需$2"
   }
  },
  "gateway": {
