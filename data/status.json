@@ -1,25 +1,24 @@
 {
- "generated_at_et": "2026-12-02 09:40:15 ET",
- "generated_at_bj": "2026-12-02 22:40:15",
+ "generated_at_et": "2026-12-02 09:42:23 ET",
+ "generated_at_bj": "2026-12-02 22:42:23",
  "watcher": {
   "alive": true,
   "pid": 40748,
-  "uptime": "04-17:10:05",
+  "uptime": "04-17:12:13",
   "command": "/Users/lps/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/.venv/bin/python3 -u watcher.py",
-  "last_event_age_s": 131,
+  "last_event_age_s": 79,
   "last_event": {
-   "ts": "2026-12-02T09:38:04.330265-05:00",
-   "event": "shadow_entry",
-   "state": "SHADOW",
-   "spot": 664.375,
-   "pattern": "B",
-   "level": 664.8,
-   "qty": 1,
-   "ask": 1.74,
-   "bid": 1.72,
-   "modeled_cost": 174.0,
-   "blocked_by": "早于 10:00 ET（开盘头一小时不开新仓 ✓）",
-   "note": "被开仓时间窗拦下 ⇒ 记录「若开仓」的入场价，用于日后对比验证规则收益 ✓"
+   "ts": "2026-12-02T09:41:03.775317-05:00",
+   "event": "market_snapshot",
+   "state": "IDLE",
+   "spot": 664.22,
+   "lines": 5,
+   "pattern_quotes": {
+    "A": 0.28,
+    "B": 1.75,
+    "C": 2.12,
+    "D": 4.84
+   }
   }
  },
  "gateway": {
@@ -35,6 +34,6 @@
   "09:30",
   "15:30"
  ],
- "last_spot": 664.49,
+ "last_spot": 664.22,
  "git_head": "10b9e358"
 }
