@@ -481,6 +481,19 @@
    "leg_spread": 0.01,
    "cap": 170.0,
    "note": "低于min_debit 且多张补齐不可行（每张 $98 × 0 = $0 > 上限 $170），recenter 失败"
+  },
+  {
+   "ts": "2026-12-02T10:20:04.527760-05:00",
+   "event": "gate_result",
+   "state": "IDLE",
+   "spot": 664.5,
+   "gate": "G5a",
+   "passed": false,
+   "pattern": "B",
+   "level": 664.8,
+   "crossings": 3,
+   "age_min": 75,
+   "reason": "点位失效(穿越过多)"
   }
  ],
  "roundtrips": [],
