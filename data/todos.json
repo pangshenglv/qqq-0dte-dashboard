@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01 23:45 ET",
+ "generated_at": "2026-12-01 23:56 ET",
  "items": [
   {
    "id": "B-01",
@@ -563,10 +563,10 @@
   },
   {
    "id": "B-88",
-   "title": "IBKR 服务端 TLS 握手不规范 ⇒ Java 17 客户端全部失败 ✗（2026-12-01 定位）",
-   "status": "blocked",
+   "title": "本机 Java 客户端 TLS 握手失败 ✗",
+   "status": "done",
    "priority": "P2 · 功能补齐",
-   "note": "需 IBKR 侧修复"
+   "note": "2026-12-02 解决 ✓"
   },
   {
    "id": "B-89",

@@ -1,12 +1,12 @@
 {
- "generated_at_et": "2026-12-01 23:45:48 ET",
- "generated_at_bj": "2026-12-02 12:45:48",
+ "generated_at_et": "2026-12-01 23:56:05 ET",
+ "generated_at_bj": "2026-12-02 12:56:05",
  "watcher": {
   "alive": true,
   "pid": 40748,
-  "uptime": "04-07:15:38",
+  "uptime": "04-07:25:54",
   "command": "/Users/lps/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/.venv/bin/python3 -u watcher.py",
-  "last_event_age_s": 27478,
+  "last_event_age_s": 28095,
   "last_event": {
    "ts": "2026-12-01T16:07:49.364839-05:00",
    "event": "notification_sent",
@@ -19,9 +19,10 @@
  "gateway": {
   "host": "127.0.0.1",
   "port": 7497,
-  "online": false,
+  "online": true,
   "process": "IB Gateway (IBC)",
-  "launchd_loaded": false
+  "launchd_loaded": true,
+  "pid": "13188"
  },
  "mode": "paper_auto",
  "entry_window": [
@@ -29,5 +30,5 @@
   "15:30"
  ],
  "last_spot": null,
- "git_head": "d0f395d6"
+ "git_head": "5168cd4e"
 }
