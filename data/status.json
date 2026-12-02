@@ -1,12 +1,12 @@
 {
- "generated_at_et": "2026-12-02 09:00:45 ET",
- "generated_at_bj": "2026-12-02 22:00:45",
+ "generated_at_et": "2026-12-02 09:03:11 ET",
+ "generated_at_bj": "2026-12-02 22:03:11",
  "watcher": {
   "alive": true,
   "pid": 40748,
-  "uptime": "04-16:30:35",
+  "uptime": "04-16:33:01",
   "command": "/Users/lps/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/.venv/bin/python3 -u watcher.py",
-  "last_event_age_s": 60776,
+  "last_event_age_s": 60921,
   "last_event": {
    "ts": "2026-12-01T16:07:49.364839-05:00",
    "event": "notification_sent",
@@ -30,5 +30,5 @@
   "15:30"
  ],
  "last_spot": null,
- "git_head": "10d54521"
+ "git_head": "46b6d0a5"
 }
