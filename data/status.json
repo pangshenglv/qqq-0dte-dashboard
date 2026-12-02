@@ -1,23 +1,23 @@
 {
- "generated_at_et": "2026-12-02 10:55:58 ET",
- "generated_at_bj": "2026-12-02 23:55:58",
+ "generated_at_et": "2026-12-02 10:58:06 ET",
+ "generated_at_bj": "2026-12-02 23:58:06",
  "watcher": {
   "alive": true,
   "pid": 40748,
-  "uptime": "04-18:25:48",
+  "uptime": "04-18:27:56",
   "command": "/Users/lps/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/.venv/bin/python3 -u watcher.py",
-  "last_event_age_s": 294,
+  "last_event_age_s": 122,
   "last_event": {
-   "ts": "2026-12-02T10:51:03.440160-05:00",
+   "ts": "2026-12-02T10:56:04.170060-05:00",
    "event": "market_snapshot",
    "state": "IDLE",
-   "spot": 664.15,
+   "spot": 664.35,
    "lines": 11,
    "pattern_quotes": {
     "A": 0.14,
-    "B": 0.78,
-    "C": 0.35,
-    "D": 2.83
+    "B": 0.7,
+    "C": 0.34,
+    "D": 2.71
    }
   }
  },
@@ -34,6 +34,6 @@
   "09:30",
   "15:30"
  ],
- "last_spot": 664.15,
+ "last_spot": 664.35,
  "git_head": "896ef402"
 }
