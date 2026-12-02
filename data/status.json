@@ -1,54 +1,24 @@
 {
- "generated_at_et": "2026-12-02 13:04:26 ET",
- "generated_at_bj": "2026-12-03 02:04:26",
+ "generated_at_et": "2026-12-02 13:06:32 ET",
+ "generated_at_bj": "2026-12-03 02:06:32",
  "watcher": {
   "alive": true,
   "pid": 43615,
-  "uptime": "21:30",
+  "uptime": "23:36",
   "command": "/Users/lps/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/.venv/bin/python3 -u watcher.py",
-  "last_event_age_s": 175,
+  "last_event_age_s": 27,
   "last_event": {
-   "ts": "2026-12-02T13:01:31.102042-05:00",
-   "event": "error",
+   "ts": "2026-12-02T13:06:05.678683-05:00",
+   "event": "market_snapshot",
    "state": "IDLE",
-   "spot": 668.03,
-   "type": "untradeable_shape",
-   "source": "pm_reload",
-   "shapes": [
-    {
-     "pattern": "A",
-     "level": 669.7,
-     "target": 672.1,
-     "space_pct": 0.358,
-     "worst_rem_pct": 0.108,
-     "need_pct": 0.6
-    },
-    {
-     "pattern": "B",
-     "level": 661.9,
-     "target": 659.5,
-     "space_pct": 0.363,
-     "worst_rem_pct": 0.113,
-     "need_pct": 0.6
-    },
-    {
-     "pattern": "C",
-     "level": 665.7,
-     "target": 668.1,
-     "space_pct": 0.361,
-     "worst_rem_pct": 0.26,
-     "need_pct": 0.45
-    },
-    {
-     "pattern": "D",
-     "level": 669.3,
-     "target": 666.9,
-     "space_pct": 0.359,
-     "worst_rem_pct": 0.109,
-     "need_pct": 0.6
-    }
-   ],
-   "note": "这些形态在任何合法追价点都过不了 G5d（触发位→目标空间不足）；应在方案里加大目标空间或把触发位挪到能容纳追价的位置"
+   "spot": 668.21,
+   "lines": 10,
+   "pattern_quotes": {
+    "A": 0.29,
+    "B": 0.07,
+    "D": 1.06,
+    "C": 2.69
+   }
   }
  },
  "gateway": {
@@ -64,6 +34,6 @@
   "09:30",
   "15:30"
  ],
- "last_spot": 668.04,
+ "last_spot": 668.21,
  "git_head": "c740a0d7"
 }
