@@ -1,24 +1,19 @@
 {
- "generated_at_et": "2026-12-02 12:00:31 ET",
- "generated_at_bj": "2026-12-03 01:00:31",
+ "generated_at_et": "2026-12-02 12:02:40 ET",
+ "generated_at_bj": "2026-12-03 01:02:40",
  "watcher": {
   "alive": true,
   "pid": 40748,
-  "uptime": "04-19:30:21",
+  "uptime": "04-19:32:30",
   "command": "/Users/lps/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/.venv/bin/python3 -u watcher.py",
-  "last_event_age_s": 267,
+  "last_event_age_s": 15,
   "last_event": {
-   "ts": "2026-12-02T11:56:03.944541-05:00",
-   "event": "market_snapshot",
-   "state": "IDLE",
-   "spot": 665.92,
-   "lines": 11,
-   "pattern_quotes": {
-    "A": 0.1,
-    "B": 0.23,
-    "C": 0.35,
-    "D": 1.4
-   }
+   "ts": "2026-12-02T12:02:24.486755-05:00",
+   "event": "notification_sent",
+   "state": "-",
+   "spot": null,
+   "level": "alert",
+   "summary": "⚠️ debit 超上限形态：A exp$207→上限需$259>全局$240；B exp$203→上限需$254>全局$240；D exp$198→上限需$2"
   }
  },
  "gateway": {
