@@ -1,19 +1,18 @@
 {
- "generated_at_et": "2026-12-02 16:05:11 ET",
- "generated_at_bj": "2026-12-03 05:05:11",
+ "generated_at_et": "2026-12-02 16:07:18 ET",
+ "generated_at_bj": "2026-12-03 05:07:18",
  "watcher": {
   "alive": true,
   "pid": 43615,
-  "uptime": "03:22:15",
+  "uptime": "03:24:22",
   "command": "/Users/lps/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/.venv/bin/python3 -u watcher.py",
-  "last_event_age_s": 120,
+  "last_event_age_s": 12,
   "last_event": {
-   "ts": "2026-12-02T16:03:10.484505-05:00",
-   "event": "notification_sent",
-   "state": "-",
-   "spot": null,
-   "level": "alert",
-   "summary": "TWS 断线，重连失败，持续重试"
+   "ts": "2026-12-02T16:07:05.851425-05:00",
+   "event": "reconnect",
+   "state": "IDLE",
+   "spot": 668.2,
+   "attempt": 5
   }
  },
  "gateway": {
