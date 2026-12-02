@@ -1084,6 +1084,18 @@
    "crossings": 3,
    "age_min": 75,
    "reason": "点位失效(穿越过多)"
+  },
+  {
+   "ts": "2026-12-02T15:11:06.425391-05:00",
+   "event": "gate_result",
+   "state": "IDLE",
+   "spot": 669.14,
+   "gate": "G5b",
+   "passed": false,
+   "pattern": "A",
+   "regime": "trend",
+   "day_regime": "range",
+   "reason": "震荡日禁突破"
   }
  ],
  "roundtrips": [],
