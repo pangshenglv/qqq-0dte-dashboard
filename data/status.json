@@ -1,19 +1,19 @@
 {
- "generated_at_et": "2026-12-03 15:03:07 ET",
- "generated_at_bj": "2026-12-04 04:03:07",
+ "generated_at_et": "2026-12-03 15:05:18 ET",
+ "generated_at_bj": "2026-12-04 04:05:18",
  "watcher": {
   "alive": true,
   "pid": 763,
-  "uptime": "16:46:48",
+  "uptime": "16:48:59",
   "command": "/Users/lps/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/.venv/bin/python3 -u watcher.py",
-  "last_event_age_s": 73,
+  "last_event_age_s": 17,
   "last_event": {
-   "ts": "2026-12-03T15:01:53.962968-05:00",
-   "event": "rt_resubscribe",
-   "state": "IDLE",
-   "spot": 662.71,
-   "silent_sec": 20562.6,
-   "note": "rt bars 静默过久，已取消并重新订阅 ✓"
+   "ts": "2026-12-03T15:05:00.389896-05:00",
+   "event": "notification_sent",
+   "state": "-",
+   "spot": null,
+   "level": "alert",
+   "summary": "盘中刷新未产出：daily_20261203_pm.yaml 不存在（该档 14:53 ET 触发 ✗）"
   }
  },
  "gateway": {
@@ -30,5 +30,5 @@
   "15:30"
  ],
  "last_spot": 662.71,
- "git_head": "7428976a"
+ "git_head": "15d6b89e"
 }
