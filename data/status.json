@@ -1,19 +1,19 @@
 {
- "generated_at_et": "2026-12-04 10:04:08 ET",
- "generated_at_bj": "2026-12-04 23:04:08",
+ "generated_at_et": "2026-12-04 10:06:19 ET",
+ "generated_at_bj": "2026-12-04 23:06:19",
  "watcher": {
   "alive": true,
   "pid": 43486,
-  "uptime": "01:23",
+  "uptime": "03:34",
   "command": "/Users/lps/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/.venv/bin/python3 -u watcher.py",
-  "last_event_age_s": 72,
+  "last_event_age_s": 79,
   "last_event": {
-   "ts": "2026-12-04T10:02:55.674707-05:00",
+   "ts": "2026-12-04T10:05:00.638152-05:00",
    "event": "notification_sent",
    "state": "-",
    "spot": null,
-   "level": "info",
-   "summary": "watcher 进入交易时段（paper_auto），监控 0 个形态（无方案，仅监控）"
+   "level": "alert",
+   "summary": "盘中刷新未产出：daily_20261204_pm.yaml 不存在（该档 09:53 ET 触发 ✗）"
   }
  },
  "gateway": {
