@@ -1,19 +1,19 @@
 {
- "generated_at_et": "2026-12-04 10:06:19 ET",
- "generated_at_bj": "2026-12-04 23:06:19",
+ "generated_at_et": "2026-12-04 10:08:29 ET",
+ "generated_at_bj": "2026-12-04 23:08:29",
  "watcher": {
   "alive": true,
   "pid": 43486,
-  "uptime": "03:34",
+  "uptime": "05:44",
   "command": "/Users/lps/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/.venv/bin/python3 -u watcher.py",
-  "last_event_age_s": 79,
+  "last_event_age_s": 5,
   "last_event": {
-   "ts": "2026-12-04T10:05:00.638152-05:00",
-   "event": "notification_sent",
-   "state": "-",
+   "ts": "2026-12-04T10:08:24.011619-05:00",
+   "event": "reconnect",
+   "state": "IDLE",
    "spot": null,
-   "level": "alert",
-   "summary": "盘中刷新未产出：daily_20261204_pm.yaml 不存在（该档 09:53 ET 触发 ✗）"
+   "attempt": 2,
+   "error": "[Errno 61] Connect call failed ('127.0.0.1', 7497)"
   }
  },
  "gateway": {
@@ -22,7 +22,7 @@
   "online": true,
   "process": "IB Gateway (IBC)",
   "launchd_loaded": true,
-  "pid": "38761"
+  "pid": "44794"
  },
  "mode": "paper_auto",
  "entry_window": [
