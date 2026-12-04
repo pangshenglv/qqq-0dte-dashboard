@@ -1,19 +1,19 @@
 {
- "generated_at_et": "2026-12-04 12:55:35 ET",
- "generated_at_bj": "2026-12-05 01:55:35",
+ "generated_at_et": "2026-12-04 12:57:42 ET",
+ "generated_at_bj": "2026-12-05 01:57:42",
  "watcher": {
   "alive": true,
   "pid": 43486,
-  "uptime": "02:52:50",
+  "uptime": "02:54:57",
   "command": "/Users/lps/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/.venv/bin/python3 -u watcher.py",
-  "last_event_age_s": 37,
+  "last_event_age_s": 78,
   "last_event": {
-   "ts": "2026-12-04T12:54:57.200848-05:00",
-   "event": "rt_resubscribe",
-   "state": "IDLE",
-   "spot": 656.105,
-   "silent_sec": 541.2,
-   "note": "rt bars 静默过久，已取消并重新订阅 ✓"
+   "ts": "2026-12-04T12:56:23.127102-05:00",
+   "event": "notification_sent",
+   "state": "-",
+   "spot": null,
+   "level": "alert",
+   "summary": "TWS 重连成功"
   }
  },
  "gateway": {
@@ -22,7 +22,7 @@
   "online": true,
   "process": "IB Gateway (IBC)",
   "launchd_loaded": true,
-  "pid": "44794"
+  "pid": "61745"
  },
  "mode": "paper_auto",
  "entry_window": [
