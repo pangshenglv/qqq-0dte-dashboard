@@ -1,19 +1,19 @@
 {
- "generated_at_et": "2026-12-04 09:04:18 ET",
- "generated_at_bj": "2026-12-04 22:04:18",
+ "generated_at_et": "2026-12-04 09:06:27 ET",
+ "generated_at_bj": "2026-12-04 22:06:27",
  "watcher": {
   "alive": true,
   "pid": 763,
-  "uptime": "01-10:47:59",
+  "uptime": "01-10:50:08",
   "command": "/Users/lps/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/.venv/bin/python3 -u watcher.py",
-  "last_event_age_s": 61085,
+  "last_event_age_s": 76,
   "last_event": {
-   "ts": "2026-12-03T16:06:12.382849-05:00",
+   "ts": "2026-12-04T09:05:11.493962-05:00",
    "event": "notification_sent",
    "state": "-",
    "spot": null,
-   "level": "alert",
-   "summary": "收盘终版归档连续 3 次失败，0DTE 数据过期不可再生 —— 请人工补档（RuntimeError: reqHistoricalData 返回 0 根（连接可"
+   "level": "info",
+   "summary": "watcher 进入交易时段（paper_auto），监控 0 个形态（无方案，仅监控）"
   }
  },
  "gateway": {
@@ -29,6 +29,6 @@
   "09:30",
   "15:30"
  ],
- "last_spot": 662.71,
+ "last_spot": null,
  "git_head": "a1f4caad"
 }
