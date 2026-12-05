@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05 02:34 ET",
+ "generated_at": "2026-12-05 02:44 ET",
  "items": [
   {
    "id": "B-01",
@@ -563,10 +563,10 @@
   },
   {
    "id": "B-88",
-   "title": "本机 Java 客户端 TLS 握手失败 ✗",
+   "title": "jts.ini 残留代理 ⇒ 网关 TLS 全挂 / 无网络 ✗",
    "status": "done",
    "priority": "P2 · 功能补齐",
-   "note": "2026-12-02 解决 ✓"
+   "note": "2026-12-05 终版根因 ✓"
   },
   {
    "id": "B-89",
