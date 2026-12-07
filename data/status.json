@@ -1,19 +1,19 @@
 {
- "generated_at_et": "2026-12-07 09:05:02 ET",
- "generated_at_bj": "2026-12-07 22:05:02",
+ "generated_at_et": "2026-12-07 09:07:13 ET",
+ "generated_at_bj": "2026-12-07 22:07:13",
  "watcher": {
   "alive": true,
   "pid": 43486,
-  "uptime": "02-23:02:17",
+  "uptime": "02-23:04:28",
   "command": "/Users/lps/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/python/.venv/bin/python3 -u watcher.py",
-  "last_event_age_s": 2,
+  "last_event_age_s": 55,
   "last_event": {
-   "ts": "2026-12-07T09:05:00.021955-05:00",
+   "ts": "2026-12-07T09:06:17.106632-05:00",
    "event": "notification_sent",
    "state": "-",
    "spot": null,
-   "level": "alert",
-   "summary": "今日无 daily.yaml，仅监控不交易"
+   "level": "info",
+   "summary": "ℹ️ 空间偏紧的形态（按最坏追价衡量；实际追价通常仅 0.03~0.06%，未必不可交易）：D 触发650.20→目标647.00 空间0.492%（最坏追价下"
   }
  },
  "gateway": {
